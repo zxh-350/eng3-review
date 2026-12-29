@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="大英3复习">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='white'>🎧</text></svg>">
+<title>大学英语3 · Unit 3–5 手机点译刷题站</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --primary-bg: #eff6ff;
+    --trans-bg: #eff6ff;
+    --trans-text: #1d4ed8;
+    --summary-bg: #f0f9ff;
+    --summary-border: #bae6fd;
+    --ans-bg: #ecfdf5;
+    --ans-border: #a7f3d0;
+    --ans-text: #065f46;
+    --wrong-bg: #fef2f2;
+    --wrong-border: #fecaca;
+    --wrong-text: #991b1b;
+    --kp-bg: #fffbeb;
+    --kp-border: #fde68a;
+    --kp-text: #92400e;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  body.dark {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-soft: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-bg: #172554;
+    --trans-bg: #172554;
+    --trans-text: #93c5fd;
+    --summary-bg: #0c243a;
+    --summary-border: #1e3a5f;
+    --ans-bg: #063226;
+    --ans-border: #065f46;
+    --ans-text: #6ee7b7;
+    --wrong-bg: #3b1116;
+    --wrong-border: #7f1d1d;
+    --wrong-text: #fca5a5;
+    --kp-bg: #2a1f0a;
+    --kp-border: #78350f;
+    --kp-text: #fde68a;
+    --shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    transition: background .2s, color .2s;
+  }
+
+  /* Compact Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+  }
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero h1 { margin: 0 0 2px; font-size: 18px; letter-spacing: 0.2px; }
+  .hero p { margin: 0; font-size: 12px; color: #dbeafe; }
+  .hero-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Main Mode Switcher (Listening vs Translation vs Flashcards) */
+  .mode-tabs-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .mode-tabs {
+    max-width: 920px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px 12px;
+    gap: 6px;
+  }
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+    text-align: center;
+  }
+  .mode-tab.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+  }
+
+  /* Sticky Filter Bar */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .sticky-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .scroll-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    align-items: center;
+  }
+  .scroll-row::-webkit-scrollbar { display: none; }
+  .pill {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .ctrl-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ctrl-btn.on { background: var(--primary-bg); border-color: var(--primary); color: var(--primary-dark); }
+  .ctrl-btn.quiz-on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  body.dark .ctrl-btn.quiz-on { background: #451a03; border-color: #d97706; color: #fde68a; }
+
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .stat-pill {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-bg);
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .score-pill {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border: 1px solid var(--ans-border);
+    display: none;
+  }
+  .score-pill.show { display: inline-block; }
+
+  /* Main Container */
+  .container {
+    max-width: 920px;
+    margin: 12px auto 0;
+    padding: 0 12px;
+  }
+  .tip-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .tip-banner strong { color: var(--text); }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .card.mastered { border-color: #10b981; }
+  .card-head {
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .title-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .unit-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: #fff;
+  }
+  .u3 { background: #475569; }
+  .u4 { background: #1d4ed8; }
+  .u5 { background: #0f766e; }
+  .code-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-bg);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .dir-c2e { background: #fee2e2; color: #991b1b; }
+  .dir-e2c { background: #e0f2fe; color: #075985; }
+  body.dark .dir-c2e { background: #450a0a; color: #fca5a5; }
+  body.dark .dir-e2c { background: #0c4a6e; color: #7dd3fc; }
+  .card-title { font-size: 14.5px; font-weight: 700; }
+  .dur-chip { font-size: 11.5px; color: var(--text-muted); }
+
+  .card-tools {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .mini-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .mini-btn.ans-active { background: #059669; border-color: #059669; color: #fff; }
+  .mini-btn.done-active { background: #10b981; border-color: #10b981; color: #fff; }
+
+  /* Summary Drawer */
+  .summary-drawer {
+    display: none;
+    padding: 10px 13px;
+    background: var(--summary-bg);
+    border-bottom: 1px solid var(--summary-border);
+    font-size: 13.5px;
+    animation: fadeIn .16s ease;
+  }
+  .summary-drawer.open { display: block; }
+  .summary-drawer .lbl { font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; font-size: 12px; }
+  .summary-drawer p { margin: 0; }
+
+  /* Body */
+  .card-body { padding: 12px 13px; }
+  .part-block + .part-block {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--border);
+  }
+  .part-label { font-size: 12.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+  .directions {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 9px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .dir-trans { display: none; font-style: normal; color: var(--trans-text); margin-top: 2px; }
+  .directions.revealed .dir-trans { display: block; }
+
+  /* Question Block */
+  .q-block {
+    margin-bottom: 12px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-soft);
+  }
+  .q-block:last-child { margin-bottom: 0; }
+  .q-stem-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    padding: 5px 6px;
+    border-radius: 7px;
+    min-height: 38px;
+    user-select: none;
+    transition: background .12s;
+  }
+  .q-stem-row:active { background: var(--primary-bg); }
+  .q-stem-text { font-weight: 700; font-size: 14.5px; flex: 1; }
+  .q-num { color: var(--primary); margin-right: 4px; }
+  .tap-hint {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: var(--surface);
+  }
+  .q-stem-row.revealed .tap-hint,
+  .blank-item.revealed .tap-hint {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .q-stem-zh {
+    display: none;
+    margin: 5px 4px 2px 14px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: var(--trans-bg);
+    color: var(--trans-text);
+    font-size: 13.5px;
+    animation: fadeIn .15s ease;
+  }
+  .q-stem-row.revealed + .q-stem-zh { display: block; }
+
+  /* Options */
+  .opts-list { margin-top: 8px; display: flex; flex-direction: column; gap: 7px; }
+  .opt-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 11px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s, transform .1s, background .15s;
+  }
+  .opt-item:active { transform: scale(0.992); }
+  .opt-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .opt-left { display: flex; align-items: baseline; gap: 7px; flex: 1; }
+  .opt-let { font-weight: 700; color: var(--primary); min-width: 18px; }
+  .opt-en { font-size: 14px; }
+  .opt-tr-btn {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .opt-item.revealed .opt-tr-btn { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .opt-zh {
+    display: none;
+    margin-top: 6px;
+    margin-left: 24px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--trans-bg);
+    color: var(--trans-text);
+    font-size: 13.2px;
+    animation: fadeIn .15s ease;
+  }
+  .opt-item.revealed .opt-zh { display: block; }
+  .opt-item.is-correct { background: var(--ans-bg); border-color: var(--ans-border); }
+  .opt-item.is-correct .opt-let { color: var(--ans-text); }
+  .opt-item.is-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+  .opt-item.is-wrong .opt-let { color: var(--wrong-text); }
+
+  .q-explain {
+    display: none;
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: var(--ans-bg);
+    border: 1px solid var(--ans-border);
+    color: var(--ans-text);
+    font-size: 12.5px;
+  }
+  .card.ans-open .q-explain.has-exp { display: block; }
+
+  /* Blanks */
+  .blank-item {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    padding: 10px 12px;
+    min-height: 44px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .blank-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .blank-en { font-size: 14px; font-weight: 500; }
+  .blank-zh {
+    display: none;
+    margin-top: 6px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--trans-bg);
+    color: var(--trans-text);
+    font-size: 13px;
+    animation: fadeIn .15s ease;
+  }
+  .blank-item.revealed .blank-zh { display: block; }
+  .blank-ans {
+    display: none;
+    margin-top: 6px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .card.ans-open .blank-ans { display: block; }
+
+  .ans-footer {
+    display: none;
+    padding: 10px 13px;
+    background: var(--ans-bg);
+    border-top: 1px solid var(--ans-border);
+    color: var(--ans-text);
+    font-size: 13.5px;
+    animation: fadeIn .16s ease;
+  }
+  .card.ans-open .ans-footer { display: block; }
+
+  /* Translation Cards */
+  .trans-src {
+    font-size: 14.5px;
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+  .trans-reveal-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1.5px dashed var(--primary);
+    background: var(--primary-bg);
+    color: var(--primary-dark);
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .trans-ans-box {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: var(--ans-bg);
+    border: 1px solid var(--ans-border);
+    color: var(--ans-text);
+    font-size: 14px;
+    line-height: 1.68;
+    white-space: pre-line;
+    animation: fadeIn .16s ease;
+  }
+  .trans-kp-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--kp-bg);
+    border: 1px solid var(--kp-border);
+    color: var(--kp-text);
+    font-size: 13px;
+    animation: fadeIn .16s ease;
+  }
+  .trans-kp-box ul { margin: 4px 0 0; padding-left: 18px; }
+  .trans-kp-box li { margin-bottom: 3px; }
+  .card.tr-open .trans-ans-box,
+  .card.tr-open .trans-kp-box { display: block; }
+
+  /* Flashcards */
+  .fc-group-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 14px 0 8px;
+    padding-left: 8px;
+    border-left: 4px solid var(--primary);
+  }
+  .fc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    user-select: none;
+  }
+  .fc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .fc-zh { font-size: 14.5px; font-weight: 700; }
+  .fc-en {
+    display: none;
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-size: 14px;
+    font-weight: 600;
+    animation: fadeIn .15s ease;
+  }
+  .fc-item.revealed .fc-en { display: block; }
+  .fc-item.revealed .tap-hint { background: #059669; border-color: #059669; color: #fff; }
+
+  /* Floating Top Button */
+  .fab-top {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-size: 18px;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.4);
+    cursor: pointer;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .fab-top.show { display: flex; }
+
+  /* Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.58);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    max-width: 620px;
+    width: 100%;
+    padding: 16px 18px;
+    max-height: 82vh;
+    overflow-y: auto;
+  }
+  .modal table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .modal th, .modal td { border: 1px solid var(--border); padding: 6px; text-align: left; }
+  .modal th { background: var(--surface-soft); }
+
+  .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-2px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>大学英语3 · Unit 3–5 刷题站</h1>
+      <p>点击题干/选项即现翻译 · 手机随时刷听力与翻译</p>
+    </div>
+    <div class="hero-btns">
+      <button class="icon-btn" id="btnDedup">📋 去重</button>
+      <button class="icon-btn" id="btnTheme">🌙 夜间</button>
+    </div>
+  </div>
+</div>
+
+<div class="mode-tabs-wrap">
+  <div class="mode-tabs" id="modeTabs">
+    <button class="mode-tab active" data-mode="listening">🎧 听力点译 (33)</button>
+    <button class="mode-tab" data-mode="translation">✍️ 段落翻译 (12)</button>
+    <button class="mode-tab" data-mode="flashcards">⚡ 翻译词块 (27)</button>
+  </div>
+</div>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-inner" id="stickyInner"></div>
+</div>
+
+<div class="container">
+  <div class="tip-banner" id="tipBanner"></div>
+  <div id="appRoot"></div>
+</div>
+
+<button class="fab-top" id="fabTop" title="回到顶部">↑</button>
+
+<div class="modal-bg" id="dedupModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;font-size:15.5px;">期中真题去重核验说明</h3>
+      <button class="mini-btn" id="btnCloseModal">关闭</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-muted);margin:8px 0 0;">已核对期中考试 3 张试卷共 6 篇听力（20 题），<strong>与 Unit 3–5 零重合</strong>（均出自 Unit 1–2 / 期中题库），因此 Unit 3–5 全部 33 篇听力均完整保留、已剔除 Unit 6：</p>
+    <table>
+      <thead><tr><th>期中板块</th><th>主题</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>Section A (Q1–2)</td><td>中国年轻人阳台园艺热潮</td><td style="color:#059669;font-weight:700;">无重合</td></tr>
+        <tr><td>Section B Conv 1 (Q3–6)</td><td>数字排毒（Digital detox）</td><td style="color:#059669;font-weight:700;">无重合</td></tr>
+        <tr><td>Section B Conv 2 (Q7–10)</td><td>英雄调查：母亲排第一</td><td style="color:#059669;font-weight:700;">无重合</td></tr>
+        <tr><td>Section C P1 (Q11–13)</td><td>手机 App 三大趋势 / IoT</td><td style="color:#059669;font-weight:700;">无重合</td></tr>
+        <tr><td>Section C P2 (Q14–16)</td><td>智慧农业与 AI / 大数据</td><td style="color:#059669;font-weight:700;">无重合</td></tr>
+        <tr><td>Section C P3 (Q17–20)</td><td>有钱后是否工作 / 女性职场调查</td><td style="color:#059669;font-weight:700;">无重合</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const DATA = {"listening": [{"id": "u3_3_4_News_report_1", "unit": 3, "cat": "news", "code": "3-4 News report 1", "title": "手机“云游”莫高窟与数字敦煌", "badge": "官方答案", "dur": "02:08", "summary_zh": "济南的敦煌文化爱好者张琳足不出户，通过手机首次“云游”莫高窟，还能在线与其他游客互动交流。如今越来越多中国景区推出线上游览服务，敦煌研究院在“数字敦煌”等平台开放30个洞窟逾4430平方米壁画的数字图像，其手机版上线前10天访问量即达500万次。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:08", "directions_en": "Listen to News report 1 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What did Zhang Lin do on her smartphone?", "stem_zh": "张琳在智能手机上做了什么？", "options": [{"letter": "A", "en": "She paid visits to many cultural relics.", "zh": "她参观了许多文物古迹。"}, {"letter": "B", "en": "She made a tour to the Mogao Grottoes.", "zh": "她游览了莫高窟。"}, {"letter": "C", "en": "She provided touring services for visitors.", "zh": "她为游客提供了导览服务。"}, {"letter": "D", "en": "She talked with visitors she met during her field tours.", "zh": "她与实地游览时遇到的游客交谈。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What does the news report say about the Dunhuang Academy?", "stem_zh": "这篇新闻报道对敦煌研究院说了些什么？", "options": [{"letter": "A", "en": "It offers online exhibitions and tours.", "zh": "它提供线上展览和云游览服务。"}, {"letter": "B", "en": "It tries its best to attract tourists to Dunhuang.", "zh": "它竭尽全力吸引游客前往敦煌。"}, {"letter": "C", "en": "It tries to protect ancient relics in a scientific way.", "zh": "它致力于以科学方式保护古代文物。"}, {"letter": "D", "en": "It holds lots of mural exhibitions around the world.", "zh": "它在世界各地举办了大量壁画展。"}], "correct": ["A"], "multi": false, "explain": ""}]}]}, {"id": "u3_3_4_News_report_2", "unit": 3, "cat": "news", "code": "3-4 News report 2", "title": "荷兰女生的社交媒体“假装度假”实验", "badge": "官方答案", "dur": "02:09", "summary_zh": "25岁荷兰女生 Zilla van den Born 为完成大学项目，在阿姆斯特丹家中用 Photoshop 修图并自己做亚洲菜，假装正在东南亚度过五周假期并发布到社交媒体，骗过了所有亲友。她的目的是证明人们在社交媒体上极易筛选、操控并扭曲现实生活。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:09", "directions_en": "Listen to News report 2 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "Where did Zilla enjoy a five-week holiday?", "stem_zh": "Zilla 在哪里度过了五周的假期？", "options": [{"letter": "A", "en": "At a university.", "zh": "在一所大学里。"}, {"letter": "B", "en": "In a traditional town.", "zh": "在一个传统小镇里。"}, {"letter": "C", "en": "In a Buddhist temple.", "zh": "在一座佛教寺庙里。"}, {"letter": "D", "en": "At home in Amsterdam.", "zh": "在阿姆斯特丹的家里。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What was the goal of Zilla in doing the university project?", "stem_zh": "Zilla 做这个大学项目的目的是什么？", "options": [{"letter": "A", "en": "To show social media is very helpful.", "zh": "为了展示社交媒体非常有用。"}, {"letter": "B", "en": "To let people know she really likes traveling.", "zh": "为了让人们知道她非常喜欢旅行。"}, {"letter": "C", "en": "To prove it's easy for people to distort reality.", "zh": "为了证明人们很容易扭曲现实。"}, {"letter": "D", "en": "To create real-looking images by using Photoshop.", "zh": "为了用 Photoshop 制作逼真的图片。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u3_3_4_News_report_3", "unit": 3, "cat": "news", "code": "3-4 News report 3", "title": "英国旅游局为英国景点征集中文名", "badge": "官方答案", "dur": "02:24", "summary_zh": "英国旅游局（VisitBritain）发起“为大不列颠起好名”（Great Names for Great Britain）活动，邀请中国消费者通过社交媒体为101个英国著名及小众景点征集中文译名（类似“巨石阵”“大本钟”）。活动旨在增强中英互动，吸引更多中国游客赴英度假。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:24", "directions_en": "Listen to News report 3 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 3，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What did the campaign ask the Chinese people to do?", "stem_zh": "这项活动邀请中国人做什么？", "options": [{"letter": "A", "en": "Visit more tourist attractions in Britain.", "zh": "游览更多英国旅游景点。"}, {"letter": "B", "en": "Choose the best tourist attractions in Britain.", "zh": "选出英国最棒的旅游景点。"}, {"letter": "C", "en": "Give Chinese names to British tourist attractions.", "zh": "为英国旅游景点起中文名。"}, {"letter": "D", "en": "Translate the names of British tourist attractions.", "zh": "翻译英国旅游景点的名称。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "How can Chinese consumers take part in the contest?", "stem_zh": "中国消费者可以通过什么方式参加这次竞赛？", "options": [{"letter": "A", "en": "By calling VisitBritain directly.", "zh": "通过直接致电英国旅游局。"}, {"letter": "B", "en": "By sending emails to VisitBritain.", "zh": "通过向英国旅游局发送电子邮件。"}, {"letter": "C", "en": "By giving suggestions through social media.", "zh": "通过社交媒体提出建议。"}, {"letter": "D", "en": "By uploading video clips to VisitBritain's website.", "zh": "通过向英国旅游局网站上传视频片段。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What is the aim of this campaign according to the news report?", "stem_zh": "根据新闻报道，这项活动的目的是什么？", "options": [{"letter": "A", "en": "To attract Chinese travelers.", "zh": "为了吸引中国游客。"}, {"letter": "B", "en": "To attract more Chinese students.", "zh": "为了吸引更多中国留学生。"}, {"letter": "C", "en": "To promote consumption in Britain.", "zh": "为了促进英国消费。"}, {"letter": "D", "en": "To rename British tourist landmarks.", "zh": "为了给英国旅游地标重新命名。"}], "correct": ["A"], "multi": false, "explain": ""}]}]}, {"id": "u3_3_5_Conversation_1", "unit": 3, "cat": "conv", "code": "3-5 Conversation 1", "title": "南极旅游与环境保护（Tourism in Antarctica）", "badge": "官方答案", "dur": "03:28", "summary_zh": "主持人 Windy 与 Neil 探讨南极旅游：许多人以为南极少有游客，其实2019年10月至2020年4月约有7.4万名游客赴南极。两人在担忧全球变暖冰盖融化及南极生态脆弱的同时，介绍了严格的游客环保规范（距野生动物至少5米、不得触碰企鹅、登岸前清洁衣物、禁止在陆地进食抽烟、除照片外什么都不带走），并指出审慎管控的旅游能凝聚支持和资助南极保护的全球力量。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:28", "directions_en": "Listen to Conversation 1 and choose the best answer to each question you hear.", "directions_zh": "听对话 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the program about?", "stem_zh": "这期节目是关于什么的？", "options": [{"letter": "A", "en": "Global warming.", "zh": "全球变暖。"}, {"letter": "B", "en": "Tourism in Antarctica.", "zh": "南极洲旅游业。"}, {"letter": "C", "en": "Environmental protection.", "zh": "环境保护。"}, {"letter": "D", "en": "Research stations in Antarctica.", "zh": "南极洲的科考站。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What do we learn about Antarctica from the conversation?", "stem_zh": "从对话中我们了解到关于南极洲的什么信息？", "options": [{"letter": "A", "en": "It is too cold to live there.", "zh": "那里太冷了，无法居住。"}, {"letter": "B", "en": "A large number of tourists have been there.", "zh": "已经有大量游客去过那里。"}, {"letter": "C", "en": "The number of research stations there is growing.", "zh": "那里的科考站数量正在增加。"}, {"letter": "D", "en": "It remains one of the most mysterious places on Earth.", "zh": "它仍是地球上最神秘的地方之一。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What does the man wonder?", "stem_zh": "男士想知道什么？", "options": [{"letter": "A", "en": "How tourists travel to Antarctica.", "zh": "游客如何前往南极洲。"}, {"letter": "B", "en": "How penguins can still live in Antarctica.", "zh": "企鹅如何还能在南极洲生存。"}, {"letter": "C", "en": "Whether it's fair to allow tourists in Antarctica.", "zh": "允许游客进入南极洲是否公平合理。"}, {"letter": "D", "en": "Whether the ice caps in Antarctica are melting.", "zh": "南极洲的冰盖是否正在融化。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "How does tourism affect Antarctica?", "stem_zh": "旅游业如何影响南极洲？", "options": [{"letter": "A", "en": "Tourism causes its ice caps to melt.", "zh": "旅游业导致其冰盖融化。"}, {"letter": "B", "en": "Tourism brings more risks than benefits to its environment.", "zh": "旅游业给其环境带来的风险大于益处。"}, {"letter": "C", "en": "Carefully-controlled tourism helps with its environmental protection.", "zh": "审慎管控的旅游业有助于其环境保护。"}, {"letter": "D", "en": "Tourism can raise funds from tourists to help preserve its environment.", "zh": "旅游业能从游客处筹集资金以帮助保护环境。"}], "correct": ["C"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 多选题（可多选）", "dur": "02:11", "directions_en": "Listen to Conversation 1 again and check (√) what tourists are allowed to do in Antarctica.", "directions_zh": "再听一遍对话 1，勾选（√）游客在南极洲被允许做的事。", "questions": [{"num": 1, "stem_en": "", "stem_zh": "", "options": [{"letter": "A", "en": "Get near to and touch the penguins.", "zh": "靠近并触碰企鹅。"}, {"letter": "B", "en": "Clean their clothes before going on land.", "zh": "登岸前清洁衣物。"}, {"letter": "C", "en": "Eat on land, and take away the trash when they leave.", "zh": "在陆地上进食，离开时带走垃圾。"}, {"letter": "D", "en": "Take away a little bit of snow as a souvenir.", "zh": "带走一点雪作为纪念品。"}, {"letter": "E", "en": "Take pictures.", "zh": "拍照。"}], "correct": ["B", "E"], "multi": true, "explain": "登岸前清洁衣物、拍照；不可碰企鹅、不可在陆地进食、不可带走雪"}]}]}, {"id": "u3_3_5_Conversation_2", "unit": 3, "cat": "conv", "code": "3-5 Conversation 2", "title": "规划夏季爱尔兰都柏林之旅", "badge": "官方+听录", "dur": "03:11", "summary_zh": "男女生（Jane 与男士）兴致勃勃地商讨即将成行的爱尔兰（都柏林）夏季之旅。男士列出了三项核心行前准备计划：第一，上网查询最便宜的机票并订票；第二，由于夏季是旅游旺季，必须提前浏览两家旅游网站的酒店版块，挑选两家性价比高且评价好的酒店；第三，提前规划在都柏林的景点与行程清单，避免到了当地浪费时间。最后两人约定周三再碰面敲定细节并完成预订。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:11", "directions_en": "Listen to Conversation 2 and choose the best answer to each question you hear.", "directions_zh": "听对话 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What are the speakers mainly talking about?", "stem_zh": "说话者主要在谈论什么？", "options": [{"letter": "A", "en": "A trip they will make to Ireland.", "zh": "他们即将进行的爱尔兰之行。"}, {"letter": "B", "en": "The places of interest to travel to.", "zh": "值得游览的名胜古迹。"}, {"letter": "C", "en": "The best way to book flight tickets.", "zh": "预订机票的最佳方式。"}, {"letter": "D", "en": "The best season to travel to Ireland.", "zh": "前往爱尔兰旅游的最佳季节。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "Where will they look for information about flights?", "stem_zh": "他们将在哪里查找航班信息？", "options": [{"letter": "A", "en": "At the airport.", "zh": "在机场。"}, {"letter": "B", "en": "On the Internet.", "zh": "在互联网上。"}, {"letter": "C", "en": "In travel guides.", "zh": "在旅游指南里。"}, {"letter": "D", "en": "At the travel agency.", "zh": "在旅行社。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "Why does the man want to book a hotel in advance?", "stem_zh": "男士为什么想提前预订酒店？", "options": [{"letter": "A", "en": "There are few hotels there.", "zh": "那里的酒店很少。"}, {"letter": "B", "en": "They can save money this way.", "zh": "这样他们可以省钱。"}, {"letter": "C", "en": "They want to find the best hotel.", "zh": "他们想找到最好的酒店。"}, {"letter": "D", "en": "Summer is a busy season for travel.", "zh": "夏季是旅游旺季。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What do they plan to do on Wednesday?", "stem_zh": "他们计划在周三做什么？", "options": [{"letter": "A", "en": "Make bookings.", "zh": "进行预订。"}, {"letter": "B", "en": "Decide on the flights.", "zh": "确定航班。"}, {"letter": "C", "en": "Talk with the travel agency.", "zh": "与旅行社洽谈。"}, {"letter": "D", "en": "Discuss the attractions to visit.", "zh": "讨论要参观的景点。"}], "correct": ["A"], "multi": false, "explain": ""}]}, {"type": "blank", "label": "Part 2 · 听音填空（3-5 Conv 2-2）", "directions": "Listen to Conversation 2 again and fill in the blanks with what you hear.", "directions_zh": "再听一遍对话 2，根据听到的内容填空。", "items": [{"en": "1) The first thing they plan to do: ______", "zh": "他们计划做的第一件事：______", "ans": "book their tickets（预订机票：上网查最便宜的航班）"}, {"en": "2) The second thing they plan to do: ______", "zh": "他们计划做的第二件事：______", "ans": "book a hotel（预订酒店：浏览两家旅游网站挑选两家高性价比酒店）"}, {"en": "3) The third thing they plan to do: ______", "zh": "他们计划做的第三件事：______", "ans": "work out what they will do in Dublin / make a list of things to see（规划都柏林行程/列出景点清单）"}]}]}, {"id": "u3_3_6_Passage_1", "unit": 3, "cat": "passage", "code": "3-6 Passage 1", "title": "千禧一代的旅行消费与体验观", "badge": "官方+听录", "dur": "03:07", "summary_zh": "短文介绍千禧一代（millennials，20多岁的年轻人）独特的旅行方式与消费观：相比传统投资，他们更愿意把钱花在旅行体验上，追求真实而难忘的探险；他们不再满足于去热门景点狂欢，而是注重文化沉浸（cultural immersion）和品尝当地美食；旅行对他们而言也是自我发现、激发潜能、改变人生轨迹的过程；作为数字原住民，他们习惯通过社交媒体获取旅行灵感，偏爱更小众、更独特的目的地。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:07", "directions_en": "Listen to Passage 1 and choose the best answer to each question you hear.", "directions_zh": "听短文 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What has research shown about millennials?", "stem_zh": "研究表明关于千禧一代有什么特点？", "options": [{"letter": "A", "en": "They lead an adventurous life.", "zh": "他们过着充满冒险的生活。"}, {"letter": "B", "en": "They spend much money on travel.", "zh": "他们在旅行上花很多钱。"}, {"letter": "C", "en": "They like to share unforgettable experiences.", "zh": "他们喜欢分享难忘的经历。"}, {"letter": "D", "en": "They are interested in traditional investments.", "zh": "他们对传统投资感兴趣。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What is the best way for millennials to get authentic traveling experiences?", "stem_zh": "千禧一代获得真实旅行体验的最佳方式是什么？", "options": [{"letter": "A", "en": "Through cultural research.", "zh": "通过文化研究。"}, {"letter": "B", "en": "Through cultural immersion.", "zh": "通过文化沉浸体验。"}, {"letter": "C", "en": "Through cultural adaptation.", "zh": "通过文化适应。"}, {"letter": "D", "en": "Through cultural globalization.", "zh": "通过文化全球化。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "Where do millennials get travel inspiration?", "stem_zh": "千禧一代从哪里获取旅行灵感？", "options": [{"letter": "A", "en": "From social media.", "zh": "从社交媒体上。"}, {"letter": "B", "en": "From travel guides.", "zh": "从旅游指南中。"}, {"letter": "C", "en": "From TV commercials.", "zh": "从电视广告中。"}, {"letter": "D", "en": "From pictures shared by others.", "zh": "从他人分享的照片中。"}], "correct": ["A"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 多选题（3-6 Passage 1-3）", "dur": "02:05", "directions_en": "Listen to Passage 1 again and check (√) the statements that are true about millennials' traveling style.", "directions_zh": "再听一遍短文 1，勾选（√）关于千禧一代旅行方式表述正确的选项。", "questions": [{"num": 1, "stem_en": "", "stem_zh": "", "options": [{"letter": "A", "en": "Millennials travel to seek authentic and unforgettable adventures.", "zh": "千禧一代旅行是为了寻求真实而难忘的探险体验。"}, {"letter": "B", "en": "Millennials try the local cuisine during their travels.", "zh": "千禧一代在旅行期间会品尝当地美食。"}, {"letter": "C", "en": "Millennials travel to different places to develop their abilities.", "zh": "千禧一代去不同地方旅行是为了提升自身能力。"}, {"letter": "D", "en": "Larger and more unique places are liked by millennials.", "zh": "千禧一代喜欢规模更大、更独特的地方。"}, {"letter": "E", "en": "Millennials start a trip and find adventures that are unique.", "zh": "千禧一代踏上旅途，寻找独特的探险。"}], "correct": ["A", "B", "E"], "multi": true, "explain": "C 项原文强调自我发现，非专门为提升能力；D 项原文说 smaller, more unique destinations，与 Larger 相反"}]}]}, {"id": "u3_3_6_Passage_2", "unit": 3, "cat": "passage", "code": "3-6 Passage 2", "title": "旅行纪录片导演的职业故事", "badge": "官方+听录", "dur": "02:52", "summary_zh": "旅行纪录片导演 Cindy Cave 分享自己的职业经历与感悟。她从小热爱旅行，认为旅行能开阔眼界和胸怀；但拍摄旅行纪录片远比普通旅行复杂，导演不仅要筹资、雇佣团队、协调设备，还要安排剧组的出行、饮食和住宿。她在转行拍旅行纪录片前已在电影行业深耕超过15年，积累了丰富人脉与资源。尽管获得过不少奖项，但她认为最有成就感的事情是激励观众走出舒适圈、环游世界、拓宽视野并认识自我。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "02:52", "directions_en": "Listen to Passage 2 and choose the best answer to each question you hear.", "directions_zh": "听短文 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What does the speaker do?", "stem_zh": "说话者从事什么职业？", "options": [{"letter": "A", "en": "She is a blog writer.", "zh": "她是一名博客作者。"}, {"letter": "B", "en": "She is a photographer.", "zh": "她是一名摄影师。"}, {"letter": "C", "en": "She is a movie director.", "zh": "她是一名电影导演。"}, {"letter": "D", "en": "She is a travel documentary director.", "zh": "她是一名旅行纪录片导演。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What do we learn about the speaker?", "stem_zh": "关于说话者我们了解到什么？", "options": [{"letter": "A", "en": "She has won a lot of awards for her filmmaking.", "zh": "她因拍电影赢得了许多奖项。"}, {"letter": "B", "en": "She thinks making travel documentaries is difficult.", "zh": "她认为拍旅行纪录片很困难。"}, {"letter": "C", "en": "She has gained a lot from her traveling experiences.", "zh": "她从旅行经历中收获颇丰。"}, {"letter": "D", "en": "She has loved travel documentaries since childhood.", "zh": "她从小就热爱旅行纪录片。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What is extremely fulfilling for the speaker?", "stem_zh": "对说话者来说，什么事情极有成就感？", "options": [{"letter": "A", "en": "Encouraging people to explore the world.", "zh": "鼓励人们去探索世界。"}, {"letter": "B", "en": "Winning awards and receiving recognition.", "zh": "赢得奖项并获得认可。"}, {"letter": "C", "en": "Inspiring people to broaden their horizons.", "zh": "激励人们拓宽视野。"}, {"letter": "D", "en": "Realizing her dream of becoming a director.", "zh": "实现她成为导演的梦想。"}], "correct": ["C"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 判断正误（3-6 Passage 2-3）", "dur": "01:55", "directions_en": "Listen to Passage 2 again and decide whether the following statements are true or false.", "directions_zh": "再听一遍短文 2，判断下列陈述正误（True / False）。", "questions": [{"num": 1, "stem_en": "Traveling provides the speaker opportunities to look at the world in different ways.", "stem_zh": "旅行为说话者提供了以不同方式看待世界的机会。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "旅行让她以新方式看待世界"}, {"num": 2, "stem_en": "For the speaker, producing travel documentaries is very complicated because she is a new hand.", "stem_zh": "对说话者而言，制作旅行纪录片很复杂，因为她是新手。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["B"], "multi": false, "explain": "复杂是因为事务繁多，她已在电影行业工作超15年，并非新手"}, {"num": 3, "stem_en": "It is a travel documentary director's job to arrange things related to the crew's travel, food and accommodations.", "stem_zh": "安排剧组的出行、餐饮和住宿是旅行纪录片导演的工作内容。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "导演需要安排剧组的交通、饮食和住宿"}, {"num": 4, "stem_en": "The speaker's contacts gave her a lot of help when she started to produce her first travel documentary.", "stem_zh": "当说话者开始制作第一部旅行纪录片时，她的人脉给了她很大帮助。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "过去积累的人脉为她提供了很多帮助"}, {"num": 5, "stem_en": "The speaker thinks the most rewarding aspect of traveling is helping people learn about themselves.", "stem_zh": "说话者认为旅行最有回报的方面是帮助人们认识自己。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["B"], "multi": false, "explain": "原文指的是“拍摄旅行纪录片（creating travel documentaries）”最有成就感的部分，且不仅是认识自我，还包括了解不同文化与人、走出舒适圈"}]}]}, {"id": "u3_3_9_News_report", "unit": 3, "cat": "further", "code": "3-9 News report", "title": "志愿旅游新潮流（Voluntourism）", "badge": "原声听录", "dur": "02:16", "summary_zh": "新闻介绍旅游业的新兴趋势——“志愿旅游”（voluntourism），即把长途旅行与志愿助人结合起来。数据显示该领域是旅游业增长最快的分支之一，全球约有11亿人在他国参与志愿服务（如在发展中国家的孤儿院、学校、医院或农场帮忙）。人们参与的原因各异：学生将其视为毕业后的间隔年（gap year），有人看作省钱的旅行方式，有人想暂时告别日常工作，还有人希望挑战自我、寻求冒险。", "parts": [{"type": "mcq", "label": "进阶新闻听力", "dur": "02:16", "directions_en": "Listen to a news report and choose the best answer to each question you hear.", "directions_zh": "听一段新闻报道，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the new trend in the travel industry?", "stem_zh": "旅游业的新趋势是什么？", "options": [{"letter": "A", "en": "Gaining new experiences while traveling.", "zh": "在旅行中获得新体验。"}, {"letter": "B", "en": "Volunteering to help people while traveling.", "zh": "在旅行中做志愿服务帮助他人。"}, {"letter": "C", "en": "Experiencing other cultures while traveling.", "zh": "在旅行中体验其他文化。"}, {"letter": "D", "en": "Learning foreign languages while traveling.", "zh": "在旅行中学习外语。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What do statistics show about voluntourism?", "stem_zh": "统计数据显示志愿旅游有何特点？", "options": [{"letter": "A", "en": "Voluntourism has been growing fast.", "zh": "志愿旅游一直增长迅速。"}, {"letter": "B", "en": "Volunteers spend much time traveling.", "zh": "志愿者花大量时间旅游。"}, {"letter": "C", "en": "Volunteers seldom work in developing countries.", "zh": "志愿者很少在发展中国家工作。"}, {"letter": "D", "en": "Few people want to be volunteers in other countries.", "zh": "很少有人愿意去其他国家当志愿者。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "Why do students want to engage in voluntourism?", "stem_zh": "学生为什么想参与志愿旅游？", "options": [{"letter": "A", "en": "They want to seek adventure.", "zh": "他们想寻求冒险。"}, {"letter": "B", "en": "They like to challenge themselves.", "zh": "他们喜欢挑战自我。"}, {"letter": "C", "en": "They see it as a gap year after school.", "zh": "他们将其视为毕业后的间隔年。"}, {"letter": "D", "en": "They regard it as a cheap way of traveling.", "zh": "他们把它当作省钱的旅行方式。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u3_3_9_Conversation", "unit": 3, "cat": "further", "code": "3-9 Conversation", "title": "豪华露营体验谈（Glamping）", "badge": "原声听录", "dur": "03:11", "summary_zh": "Kate 发现刚度完露营假期的 Sam 看起来非常放松，而不是像普通露营那样疲惫。Sam 笑着坦白自己去的是“豪华露营”（glamping = glamorous + camping）：虽然仍住在帐篷里，但到营地前帐篷就已搭好，里面配有真正的床以及带炉灶和冰箱的厨房。Sam 问爱旅游的 Kate 要不要试试，Kate 仍有些犹豫，还开玩笑追问有没有客房送餐服务和 Spa 按摩房，Sam 笑道那可就超出露营范畴了。", "parts": [{"type": "mcq", "label": "进阶对话听力", "dur": "03:11", "directions_en": "Listen to a conversation and choose the best answer to each question you hear.", "directions_zh": "听一段对话，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What did the man do while on holiday?", "stem_zh": "男士度假期间做了什么？", "options": [{"letter": "A", "en": "He went hiking.", "zh": "他去徒步旅行了。"}, {"letter": "B", "en": "He went surfing.", "zh": "他去冲浪了。"}, {"letter": "C", "en": "He went climbing.", "zh": "他去登山了。"}, {"letter": "D", "en": "He went glamping.", "zh": "他去豪华露营了。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "Where did the man stay during his holiday?", "stem_zh": "男士度假期间住在哪里？", "options": [{"letter": "A", "en": "In a tent.", "zh": "住在帐篷里。"}, {"letter": "B", "en": "In a hotel.", "zh": "住在酒店里。"}, {"letter": "C", "en": "At a village inn.", "zh": "住在乡村旅馆里。"}, {"letter": "D", "en": "In a boarding house.", "zh": "住在寄宿公寓里。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What facilities are available for glamping?", "stem_zh": "豪华露营提供哪些设施？", "options": [{"letter": "A", "en": "A spa and massage room.", "zh": "水疗中心和按摩房。"}, {"letter": "B", "en": "Proper beds and a kitchen.", "zh": "真正的床和厨房。"}, {"letter": "C", "en": "Proper beds and room service.", "zh": "真正的床和客房送餐服务。"}, {"letter": "D", "en": "A small bathroom and a kitchen.", "zh": "小浴室和厨房。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What does the woman think of glamping?", "stem_zh": "女士对豪华露营有什么看法？", "options": [{"letter": "A", "en": "She likes it very much.", "zh": "她非常喜欢。"}, {"letter": "B", "en": "She is willing to give it a try.", "zh": "她愿意试一试。"}, {"letter": "C", "en": "She is still hesitant about it.", "zh": "她对此仍然有些犹豫。"}, {"letter": "D", "en": "She isn't interested in it at all.", "zh": "她对此完全不感兴趣。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u3_3_9_Passage", "unit": 3, "cat": "further", "code": "3-9 Passage", "title": "美国旅游协会“旅行效应”研究", "badge": "原声听录", "dur": "02:44", "summary_zh": "短文介绍美国旅游协会发起的一项多年期、数百万美元项目“Travel Effect”。该协会希望用科学证据证明：就像适量吃黑巧克力有益健康一样，旅行也能让人更健康，并对人际关系、商业表现、社区福祉和经济发展产生积极作用。项目将与学术机构合作开展多项研究（首项研究旅行对人际关系与持久记忆的影响，后续研究商务旅行与经济影响），最终目的是改变人们对旅行的看法、鼓励更多人出行。", "parts": [{"type": "mcq", "label": "进阶短文听力", "dur": "02:44", "directions_en": "Listen to a passage and choose the best answer to each question you hear.", "directions_zh": "听一段短文，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What does the U.S. Travel Association want to prove?", "stem_zh": "美国旅游协会想要证明什么？", "options": [{"letter": "A", "en": "Traveling really makes people healthier.", "zh": "旅行确实能让人更健康。"}, {"letter": "B", "en": "Traveling is not always a pleasant experience.", "zh": "旅行并不总是愉快的经历。"}, {"letter": "C", "en": "Treats taken in small quantities benefit people.", "zh": "适量享受小犒赏对人有益。"}, {"letter": "D", "en": "Chocolate has a positive effect on people's health.", "zh": "巧克力对人体健康有积极作用。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What do we learn about the Travel Effect campaign from the passage?", "stem_zh": "从短文中我们了解到关于“旅行效应”项目的什么信息？", "options": [{"letter": "A", "en": "It involves several studies.", "zh": "它包含多项研究。"}, {"letter": "B", "en": "It will not cost much money.", "zh": "它不会花费太多钱。"}, {"letter": "C", "en": "It is expected to last for one year.", "zh": "预计将持续一年。"}, {"letter": "D", "en": "It will conduct research on its own.", "zh": "它将独立开展研究。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What is the purpose of the Travel Effect campaign?", "stem_zh": "“旅行效应”项目的目的是什么？", "options": [{"letter": "A", "en": "To boost tourism in the U.S.", "zh": "为了提振美国旅游业。"}, {"letter": "B", "en": "To attract more tourists to the U.S.", "zh": "为了吸引更多游客赴美。"}, {"letter": "C", "en": "To promote the domestic economy.", "zh": "为了促进国内经济。"}, {"letter": "D", "en": "To change the way people view travel.", "zh": "为了改变人们对旅行的看法。"}], "correct": ["D"], "multi": false, "explain": ""}]}]}, {"id": "u3_3_8_View_the_world", "unit": 3, "cat": "video", "code": "3-8 View the world", "title": "世界8大地标的冷知识", "badge": "视频听录", "dur": "01:47", "summary_zh": "短片倒数盘点了全球8座著名地标鲜为人知的趣闻：自由女神像曾当过16年灯塔；埃菲尔铁塔每7年需耗费约50吨油漆防锈；泰姬陵建造时动用了超过1000头大象搬运建材；大本钟向西北方向倾斜18英寸多；金门大桥两条主缆含约8万英里钢丝；雅典卫城最初是为防御目的而建；科罗拉多大峡谷每小时流过4亿加仑河水；迪拜哈利法塔拥有世界最快的电梯。", "parts": [{"type": "blank", "label": "视频填空 + 中国古迹拓展", "directions": "Watch a video clip and fill in the blanks with what you hear.", "directions_zh": "观看视频片段，根据听到的内容填空。", "items": [{"en": "The Statue of Liberty — Functioned as a lighthouse for 1) ______", "zh": "自由女神像：曾充当灯塔长达 1) ______", "ans": "16 years（16年）"}, {"en": "The Eiffel Tower — Requires about 50 tons of paint 2) ______", "zh": "埃菲尔铁塔：2) ______ 需要约50吨油漆刷涂", "ans": "every seven years / every 7 years（每7年一次）"}, {"en": "The Taj Mahal — Used over 3) ______ to transport materials during its construction", "zh": "泰姬陵：建造期间动用了超过 3) ______ 来运输建材", "ans": "1,000 elephants（超过1000头大象）"}, {"en": "Big Ben — Leans toward 4) ______ by a little over 18 inches", "zh": "大本钟：向 4) ______ 方向倾斜18英寸多", "ans": "the northwest（西北方向）"}, {"en": "The Acropolis of Athens — Initially built for 5) ______", "zh": "雅典卫城：最初是为了 5) ______ 而建", "ans": "defense purposes（防御目的）"}, {"en": "The Grand Canyon — Has 400 million gallons of water flowing through it 6) ______", "zh": "科罗拉多大峡谷：6) ______ 有4亿加仑河水流经此处", "ans": "per hour / every hour（每小时）"}, {"en": "[拓展 Activity 2 - 1] The Giant Wild Goose Pagoda in Xi'an was initiated by ______ to preserve Buddhist statues and scriptures.", "zh": "西安大雁塔由 ______ 倡议修建，用以保存收集的佛像与佛经。", "ans": "Xuanzang（唐代高僧玄奘）"}, {"en": "[拓展 Activity 2 - 2] The Forbidden City, a palace complex in Beijing, contains ______ rooms!", "zh": "北京故宫建筑群共有 ______ 间房间！", "ans": "9,999（或约9,000 / 8,707 间）"}, {"en": "[拓展 Activity 2 - 3] The mortar used to bind the Great Wall's stones was made with ______!", "zh": "用来粘合长城石块的灰浆是用 ______ 制成的！", "ans": "sticky rice / glutinous rice（糯米灰浆）"}]}]}, {"id": "u4_4_4_News_report_1", "unit": 4, "cat": "news", "code": "4-4 News report 1", "title": "疫情后全球远程办公趋势", "badge": "官方答案", "dur": "02:10", "summary_zh": "新冠疫情推动远程办公（remote work）在全球兴起，且许多员工不愿放弃这一模式：调查显示55%的美国员工希望居家与办公室混合办公，英国预计常态化居家办公比例将从18%翻倍至37%，中国预计10年后将有60%现场办公、40%远程办公。各地企业正采取多样化管理模式，并思考更长远的沟通、工时与办公架构。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:10", "directions_en": "Listen to News report 1 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the news report mainly about?", "stem_zh": "这篇新闻报道主要讲了什么？", "options": [{"letter": "A", "en": "Huge changes in people's life.", "zh": "人们生活中的巨大变化。"}, {"letter": "B", "en": "The variety of ways of management.", "zh": "多样化的管理方式。"}, {"letter": "C", "en": "The increasing popularity of remote work.", "zh": "远程办公日益普及。"}, {"letter": "D", "en": "The difficulty of adapting to remote work.", "zh": "适应远程办公的困难。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What is estimated to happen in China in 10 years' time?", "stem_zh": "预计10年后中国将会出现什么情况？", "options": [{"letter": "A", "en": "Forty percent of workers will work remotely.", "zh": "40%的员工将远程办公。"}, {"letter": "B", "en": "Eighteen percent of workers will work onsite.", "zh": "18%的员工将现场办公。"}, {"letter": "C", "en": "Fifty-five percent of workers will work remotely.", "zh": "55%的员工将远程办公。"}, {"letter": "D", "en": "Thirty-seven percent of workers will work onsite.", "zh": "37%的员工将现场办公。"}], "correct": ["A"], "multi": false, "explain": ""}]}]}, {"id": "u4_4_4_News_report_2", "unit": 4, "cat": "news", "code": "4-4 News report 2", "title": "世界经济论坛“职场幸福感”调查", "badge": "官方答案", "dur": "02:20", "summary_zh": "世界经济论坛（WEF）针对15个国家1.4万名员工开展了“职场幸福感”（workplace well-being）调查，涵盖办公环境、认可度和情绪三方面。平均71%的员工持积极态度，其中印度员工幸福感最高（近九成），其次为墨西哥、美国、智利、巴西等美洲国家，德国位列第六（74%），日本满意度最低。调查显示职场幸福感强烈影响工作动力。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:20", "directions_en": "Listen to News report 2 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the survey conducted by the World Economic Forum mainly about?", "stem_zh": "世界经济论坛开展的这项调查主要关于什么？", "options": [{"letter": "A", "en": "The work environment.", "zh": "工作环境。"}, {"letter": "B", "en": "Workplace well-being.", "zh": "职场幸福感。"}, {"letter": "C", "en": "An efficient work system.", "zh": "高效的工作体系。"}, {"letter": "D", "en": "Attitudes toward work.", "zh": "对待工作的态度。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "Which country ranks sixth in the survey?", "stem_zh": "哪个国家在调查中排名第六？", "options": [{"letter": "A", "en": "India.", "zh": "印度。"}, {"letter": "B", "en": "Brazil.", "zh": "巴西。"}, {"letter": "C", "en": "Germany.", "zh": "德国。"}, {"letter": "D", "en": "Mexico.", "zh": "墨西哥。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What does the survey reveal about workplace well-being?", "stem_zh": "这项调查揭示了关于职场幸福感的什么结论？", "options": [{"letter": "A", "en": "It strongly affects emotions.", "zh": "它强烈影响情绪。"}, {"letter": "B", "en": "It strongly affects motivation.", "zh": "它强烈影响工作动力。"}, {"letter": "C", "en": "It has little effect on work performance.", "zh": "它对工作表现几乎没有影响。"}, {"letter": "D", "en": "It has been neglected by the management.", "zh": "它被管理层忽视了。"}], "correct": ["B"], "multi": false, "explain": ""}]}]}, {"id": "u4_4_4_News_report_3", "unit": 4, "cat": "news", "code": "4-4 News report 3", "title": "美国公司发奖金鼓励员工多睡觉", "badge": "官方答案", "dur": "02:19", "summary_zh": "一家美国公司为激励员工多睡觉，推出“睡眠奖金”：员工只要每晚睡满7小时，每年可额外获得300美元（可用手环自动监测或手动记录）。此举旨在提升工作效率，因为多项研究表明睡眠不足会严重削弱生产力（美国员工平均每年因缺觉损失11.3个工作日的生产力，欧洲研究也证实睡满8小时者效率远高于不足7小时者）。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:19", "directions_en": "Listen to News report 3 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 3，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What do we learn about the U.S. company?", "stem_zh": "关于这家美国公司我们了解到什么？", "options": [{"letter": "A", "en": "It rewards the employees who work hard.", "zh": "它奖励努力工作的员工。"}, {"letter": "B", "en": "It encourages its employees to sleep more.", "zh": "它鼓励员工多睡觉。"}, {"letter": "C", "en": "It requires its employees to improve their skills.", "zh": "它要求员工提升技能。"}, {"letter": "D", "en": "It promotes the employees with high efficiency.", "zh": "它提拔高效率的员工。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "Why does the U.S. company pay its employees to sleep more?", "stem_zh": "这家美国公司为什么付钱让员工多睡觉？", "options": [{"letter": "A", "en": "To conduct an experiment.", "zh": "为了做一项实验。"}, {"letter": "B", "en": "To record their sleep patterns.", "zh": "为了记录他们的睡眠模式。"}, {"letter": "C", "en": "To improve their sleep quality.", "zh": "为了改善他们的睡眠质量。"}, {"letter": "D", "en": "To improve their work performance.", "zh": "为了提高他们的工作表现。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What will be the result if employees don't get enough sleep?", "stem_zh": "如果员工睡眠不足会导致什么后果？", "options": [{"letter": "A", "en": "Their health will be affected.", "zh": "他们的健康会受到影响。"}, {"letter": "B", "en": "Their moods will be affected.", "zh": "他们的情绪会受到影响。"}, {"letter": "C", "en": "Their daily life will be affected.", "zh": "他们的日常生活会受到影响。"}, {"letter": "D", "en": "Their productivity will be affected.", "zh": "他们的工作效率/生产力会受到影响。"}], "correct": ["D"], "multi": false, "explain": ""}]}]}, {"id": "u4_4_5_Conversation_1", "unit": 4, "cat": "conv", "code": "4-5 Conversation 1", "title": "高薪还是热爱？职业转型探讨", "badge": "官方+听录", "dur": "03:15", "summary_zh": "在 IT 行业工作的 Tom 陷入职业十字路口：虽然目前薪资不错，但他已经不再像过去那样享受这份工作；他想转行，又担心换工作后收入大幅下降。Susan 安慰他这种处境非常普遍，许多人因经济原因被困在不喜欢的工作里。她提出个人看法：一份有成就感的职业更关乎个人价值实现（personal fulfillment），而非赚大钱，因为在不喜欢的工作里很难保持动力和创造力，符合个人价值观的工作才更容易带来幸福。听完后，Tom 认同值得为了有意义和有成就感的工作而牺牲一部分高收入。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:15", "directions_en": "Listen to Conversation 1 and choose the best answer to each question you hear.", "directions_zh": "听对话 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What do we learn about the man from the conversation?", "stem_zh": "从对话中我们了解到关于男士的什么情况？", "options": [{"letter": "A", "en": "He has lost interest in his job.", "zh": "他对自己的工作失去了兴趣。"}, {"letter": "B", "en": "He is afraid of losing his job.", "zh": "他害怕失去工作。"}, {"letter": "C", "en": "He is not happy with his pay.", "zh": "他对自己的薪水不满意。"}, {"letter": "D", "en": "He wants to change his career.", "zh": "他想转行。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What does the woman say about the man's situation?", "stem_zh": "女士对男士的处境怎么看？", "options": [{"letter": "A", "en": "It is very serious.", "zh": "非常严重。"}, {"letter": "B", "en": "It is quite difficult.", "zh": "相当困难。"}, {"letter": "C", "en": "It is very annoying.", "zh": "非常烦人。"}, {"letter": "D", "en": "It is quite common.", "zh": "相当普遍。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What is a rewarding career more about according to the woman?", "stem_zh": "在女士看来，一份有回报的职业更关乎什么？", "options": [{"letter": "A", "en": "Creativity.", "zh": "创造力。"}, {"letter": "B", "en": "Motivation.", "zh": "动力。"}, {"letter": "C", "en": "Personal fulfillment.", "zh": "个人成就感/自我实现。"}, {"letter": "D", "en": "Making a lot of money.", "zh": "赚大钱。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What opinion does the man express at the end of the conversation?", "stem_zh": "男士在对话结尾表达了什么观点？", "options": [{"letter": "A", "en": "It is worth finding a meaningful job that pays well.", "zh": "值得找一份有意义且高薪的工作。"}, {"letter": "B", "en": "It doesn't matter if a meaningful job is not well-paid.", "zh": "如果一份工作有意义，薪水不高也没关系。"}, {"letter": "C", "en": "It is possible for a job to be meaningful and well-paid.", "zh": "一份工作完全可能既有意义又高薪。"}, {"letter": "D", "en": "It is best to find a job that is meaningful and pays well.", "zh": "最好找一份既有意义又高薪的工作。"}], "correct": ["B"], "multi": false, "explain": ""}]}, {"type": "blank", "label": "Part 2 · 听音补全句子（4-5 Conv 1-2）", "directions": "Listen to Conversation 1 again and complete the following sentences with what you hear.", "directions_zh": "再听一遍对话 1，根据听到的内容补全句子。", "items": [{"en": "1. But ______ I'm not as happy as I used to be when doing this type of work.", "zh": "但 ______ 我干这类工作不再像以前那样开心了。", "ans": "the issue is（问题在于）"}, {"en": "2. But ______ that if I switch careers now, I won't be making that much money.", "zh": "但 ______ 如果我现在转行，就赚不了那么多钱。", "ans": "my fear is（我担心的是）"}, {"en": "3. If only ______ that we liked and were well-paid!", "zh": "要是 ______ 我们既喜欢又高薪的工作就好了！", "ans": "there were jobs（要是有这样的工作）"}, {"en": "4. Now ______ you are faced with two options: an unpleasant job with higher pay or an enjoyable job with probably lower pay.", "zh": "现在 ______ 你面临两种选择：一份不愉快但高薪的工作，或一份愉快但可能低薪的工作。", "ans": "it seems that（看起来/似乎）"}, {"en": "5. Meaningful work is ______ to personal fulfillment.", "zh": "有意义的工作是实现个人成就感的 ______。", "ans": "one of the keys（关键之一）"}]}]}, {"id": "u4_4_5_Conversation_2", "unit": 4, "cat": "conv", "code": "4-5 Conversation 2", "title": "弹性办公与自由职业邻居闲谈", "badge": "官方+听录", "dur": "03:06", "summary_zh": "同一栋楼的新老邻居 Molly 和 Frank 初次寒暄并聊起各自的职业与工作方式。Frank 是一名自由职业（自雇）的电脑维修技术员，每周大约工作20小时，时间和项目都很自由，不用天天坐办公室。Molly 是一名全职平面设计师（负责网站、印刷品和 T 恤等创意设计），虽然每周必须干满40小时，但公司实行弹性工作制（flexitime），允许她自主安排工作时段，因此她大白天也能溜出去遛狗。最后 Molly 因要参加线上会议先行告别。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:06", "directions_en": "Listen to Conversation 2 and choose the best answer to each question you hear.", "directions_zh": "听对话 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the probable relationship between the two speakers?", "stem_zh": "两位说话者最可能是什么关系？", "options": [{"letter": "A", "en": "Friends.", "zh": "朋友。"}, {"letter": "B", "en": "Colleagues.", "zh": "同事。"}, {"letter": "C", "en": "Neighbors.", "zh": "邻居。"}, {"letter": "D", "en": "Roommates.", "zh": "室友。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What do we learn about the man's employment status?", "stem_zh": "关于男士的就业状态我们了解到什么？", "options": [{"letter": "A", "en": "He is out of a job.", "zh": "他失业了。"}, {"letter": "B", "en": "He is self-employed.", "zh": "他是自由职业者（自雇）。"}, {"letter": "C", "en": "He is working in an office.", "zh": "他在办公室上班。"}, {"letter": "D", "en": "He is a full-time technician.", "zh": "他是一名全职技术员。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What do we learn about the woman from the conversation?", "stem_zh": "从对话中我们了解到关于女士的什么情况？", "options": [{"letter": "A", "en": "She gets a high salary.", "zh": "她薪水很高。"}, {"letter": "B", "en": "She has a meeting to attend.", "zh": "她有一个会议要参加。"}, {"letter": "C", "en": "She often works at night time.", "zh": "她经常在夜间工作。"}, {"letter": "D", "en": "She walks her dog every day.", "zh": "她每天都遛狗。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What do the two speakers have in common?", "stem_zh": "两位说话者有什么共同点？", "options": [{"letter": "A", "en": "They both work flexible hours.", "zh": "他们两人都实行弹性工作时间。"}, {"letter": "B", "en": "They both have lots of free time.", "zh": "他们两人都有很多空闲时间。"}, {"letter": "C", "en": "They both work short hours in a day.", "zh": "他们两人每天工作时间都很短。"}, {"letter": "D", "en": "They are both under stress from work.", "zh": "他们两人都承受着工作压力。"}], "correct": ["A"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 信息配对（可多选）", "dur": "01:42", "directions_en": "Listen to Conversation 2 again and choose the information that suits each speaker.", "directions_zh": "再听一遍对话 2，为每位说话者选出对应的信息。", "questions": [{"num": 1, "stem_en": "The woman", "stem_zh": "女士（Molly）", "options": [{"letter": "A", "en": "A computer technician", "zh": "电脑技术员"}, {"letter": "B", "en": "A graphic designer", "zh": "平面设计师"}, {"letter": "C", "en": "Self-employed", "zh": "自由职业（自雇）"}, {"letter": "D", "en": "Working full-time", "zh": "全职工作"}, {"letter": "E", "en": "Working 40 hours a week", "zh": "每周工作40小时"}, {"letter": "F", "en": "Working around 20 hours a week", "zh": "每周工作约20小时"}], "correct": ["B", "D", "E"], "multi": true, "explain": "Molly：平面设计师、全职带薪弹性制、每周40小时"}, {"num": 2, "stem_en": "The man", "stem_zh": "男士（Frank）", "options": [{"letter": "A", "en": "A computer technician", "zh": "电脑技术员"}, {"letter": "B", "en": "A graphic designer", "zh": "平面设计师"}, {"letter": "C", "en": "Self-employed", "zh": "自由职业（自雇）"}, {"letter": "D", "en": "Working full-time", "zh": "全职工作"}, {"letter": "E", "en": "Working 40 hours a week", "zh": "每周工作40小时"}, {"letter": "F", "en": "Working around 20 hours a week", "zh": "每周工作约20小时"}], "correct": ["A", "C", "F"], "multi": true, "explain": "Frank：电脑技术员、自由职业（自雇）、每周约20小时"}]}]}, {"id": "u4_4_6_Passage_1", "unit": 4, "cat": "passage", "code": "4-6 Passage 1", "title": "阿尔伯塔社工调研：职场幸福7大要素", "badge": "官方+听录", "dur": "03:26", "summary_zh": "短文介绍两位研究者（Dr. John Graham 和 Prof. Michael Shier）关于“什么让员工在工作中感到幸福”的调查。他们向加拿大阿尔伯塔省（Alberta）的2,500名社会工作者发放问卷，收到700份回复，并挑选其中得分最高的13人进行深入访谈，总结出带来职场幸福感的7大核心要素：弹性工作时间、来自上司支持的强烈工作投入感、参与决策带来的被认可感、较高的工作自由度、舒适的办公环境与融洽人际关系、多样化的职责以及一位可以倾诉交流的导师。目前两人正进一步研究这7大要素是否同样适用于其他行业员工。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:26", "directions_en": "Listen to Passage 1 and choose the best answer to each question you hear.", "directions_zh": "听短文 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What did the survey aim to find out?", "stem_zh": "这项调查旨在探明什么？", "options": [{"letter": "A", "en": "What causes work stress.", "zh": "是什么造成了工作压力。"}, {"letter": "B", "en": "How to motivate workers.", "zh": "如何激励员工。"}, {"letter": "C", "en": "What makes workers happy.", "zh": "是什么让员工感到幸福快乐。"}, {"letter": "D", "en": "How to deal with work stress.", "zh": "如何应对工作压力。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "Who were surveyed according to the passage?", "stem_zh": "根据短文，谁接受了调查？", "options": [{"letter": "A", "en": "Employers in Alberta.", "zh": "阿尔伯塔省的雇主。"}, {"letter": "B", "en": "People living in Alberta.", "zh": "居住在阿尔伯塔省的居民。"}, {"letter": "C", "en": "Social workers in Alberta.", "zh": "阿尔伯塔省的社会工作者。"}, {"letter": "D", "en": "University students in Alberta.", "zh": "阿尔伯塔省的大学生。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "Who were given the interviews by the two researchers?", "stem_zh": "两位研究者对哪些人进行了访谈？", "options": [{"letter": "A", "en": "People who responded to the survey.", "zh": "回复了调查问卷的人。"}, {"letter": "B", "en": "People who scored highest in the survey.", "zh": "在调查中得分最高的人。"}, {"letter": "C", "en": "People who scored lowest in the survey.", "zh": "在调查中得分最低的人。"}, {"letter": "D", "en": "People who showed interest in the survey.", "zh": "对这项调查表现出兴趣的人。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What are the two researchers studying currently?", "stem_zh": "两位研究者目前正在研究什么？", "options": [{"letter": "A", "en": "How to improve workers' sense of engagement.", "zh": "如何提升员工的工作投入感。"}, {"letter": "B", "en": "What other factors may influence workers' happiness.", "zh": "还有哪些其他因素会影响员工幸福感。"}, {"letter": "C", "en": "Which factor is the most important to happiness at work.", "zh": "哪一项因素对职场幸福感最重要。"}, {"letter": "D", "en": "Whether the seven factors make other types of workers happy.", "zh": "这七大因素是否也能让其他类型的劳动者感到幸福。"}], "correct": ["D"], "multi": false, "explain": ""}]}, {"type": "blank", "label": "Part 2 · 写下7大幸福要素关键词（4-6 Passage 1-3）", "directions": "Listen to Passage 1 again and write down the key words that describe the seven factors of happiness at work.", "directions_zh": "再听一遍短文 1，写出描述“职场幸福七大要素”的关键词（1–7）。", "items": [{"en": "Factor 1: ______", "zh": "职场幸福要素 1", "ans": "Flexible work schedules（弹性工作时间）"}, {"en": "Factor 2: ______", "zh": "职场幸福要素 2", "ans": "A strong sense of engagement（强烈的工作投入感）"}, {"en": "Factor 3: ______", "zh": "职场幸福要素 3", "ans": "A feeling of being appreciated and valued（被赏识和重视的感觉）"}, {"en": "Factor 4: ______", "zh": "职场幸福要素 4", "ans": "A high degree of freedom（较高的工作自由度）"}, {"en": "Factor 5: ______", "zh": "职场幸福要素 5", "ans": "A pleasant physical workspace and good relationships（舒适的办公环境与良好人际关系）"}, {"en": "Factor 6: ______", "zh": "职场幸福要素 6", "ans": "A diversity of responsibilities（多样化的工作职责）"}, {"en": "Factor 7: ______", "zh": "职场幸福要素 7", "ans": "A mentor（一位职业导师）"}]}]}, {"id": "u4_4_6_Passage_2", "unit": 4, "cat": "passage", "code": "4-6 Passage 2", "title": "工作与休闲界限模糊：“Weisure Time”", "badge": "官方+听录", "dur": "02:58", "summary_zh": "短文探讨近年来工作与休闲界限日益模糊的现象——社会学家 Dalton Conley 称之为“weisure time”（工作与休闲的混合时间）。一方面，由于工作职责加重且高度依赖创意与团队协作，员工常在陪伴家人等业余时间通过网络与同事保持联系；另一方面，社交媒体也让人们在工作时间能和朋友在线聊天，刺激大脑产生愉悦感，让工作日更愉快。但 Dalton Conley 提醒，由于真正放松的时间变少，未来可能会出现负面反弹，人们未必会永远愿意把个人生活和职业生活混在一起。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "02:58", "directions_en": "Listen to Passage 2 and choose the best answer to each question you hear.", "directions_zh": "听短文 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What does \"weisure time\" mean according to the speaker?", "stem_zh": "根据说话者，“weisure time”是什么意思？", "options": [{"letter": "A", "en": "Leisure time invading work.", "zh": "休闲时间侵入工作。"}, {"letter": "B", "en": "Work invading leisure time.", "zh": "工作侵入休闲时间。"}, {"letter": "C", "en": "The mix of work and leisure time.", "zh": "工作与休闲时间的融合交织。"}, {"letter": "D", "en": "The division between work and leisure time.", "zh": "工作与休闲时间的划分。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What leads to the \"weisure time\" phenomenon?", "stem_zh": "是什么导致了“weisure time”现象？", "options": [{"letter": "A", "en": "People talking with colleagues after work.", "zh": "人们下班后与同事聊天。"}, {"letter": "B", "en": "People taking more responsibilities at work.", "zh": "人们在工作中承担了更多职责。"}, {"letter": "C", "en": "People having more free time to talk online.", "zh": "人们有更多空闲时间上网聊天。"}, {"letter": "D", "en": "People having to keep in touch for friendship.", "zh": "人们为了维系友谊而必须保持联系。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What does sociologist Dalton Conley think of \"weisure time\"?", "stem_zh": "社会学家 Dalton Conley 如何看待“weisure time”？", "options": [{"letter": "A", "en": "It may not work in the future.", "zh": "这种方式将来可能行不通。"}, {"letter": "B", "en": "It gives people more time to relax.", "zh": "它给了人们更多放松时间。"}, {"letter": "C", "en": "It encourages people to work harder.", "zh": "它鼓励人们更努力工作。"}, {"letter": "D", "en": "It may cause people to lose interest in work.", "zh": "它可能导致人们对工作失去兴趣。"}], "correct": ["A"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 判断正误（4-6 Passage 2-3）", "dur": "01:56", "directions_en": "Listen to Passage 2 again and decide whether the following statements are true or false.", "directions_zh": "再听一遍短文 2，判断下列陈述正误（True / False）。", "questions": [{"num": 1, "stem_en": "The distinction between personal time and professional time has become unclear in recent years.", "stem_zh": "近年来，个人时间与职业时间之间的界限变得模糊不清。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "近年个人与职业时间的界限变得模糊"}, {"num": 2, "stem_en": "Employees keep in touch during off time because some work relies on teamwork.", "stem_zh": "员工在非工作时间保持联系，因为部分工作依赖团队协作。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "很多工作依赖创意和团队协作，员工需在下班后保持联络"}, {"num": 3, "stem_en": "Social media enables people to maintain connections with friends.", "stem_zh": "社交媒体使人们能够与朋友保持联系。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "社交媒体使人们能与朋友保持联系"}, {"num": 4, "stem_en": "Talking with friends online during business hours affects work efficiency.", "stem_zh": "在工作时间与朋友网上聊天会影响工作效率。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["B"], "multi": false, "explain": "原文说上班时与朋友线上聊天带来愉悦感、让工作日更愉快，未说影响工作效率"}]}]}, {"id": "u4_4_9_News_report", "unit": 4, "cat": "further", "code": "4-9 News report", "title": "拒绝穿高跟鞋被解雇引发的着装请愿", "badge": "原声听录", "dur": "01:51", "summary_zh": "新闻报道英国女子 Nicola Thorp 因拒绝穿高跟鞋上班而被解雇，随后她在网上发起请愿，要求立法禁止企业强制女员工穿高跟鞋。她在请愿中指出，现行正式职场着装规范已经过时（outdated），应赋予女性穿平底正装鞋的选择权。该请愿几天内便收集到超过10万个签名并提交议会辩论。此外，她还呼吁改革关于女性化妆的职场着装规定，质疑雇主看重的究竟是女性的专业素养还是外貌吸引力。", "parts": [{"type": "mcq", "label": "进阶新闻听力", "dur": "01:51", "directions_en": "Listen to a news report and choose the best answer to each question you hear.", "directions_zh": "听一段新闻报道，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "Why did Nicola Thorp lose her job?", "stem_zh": "Nicola Thorp 为什么失去了工作？", "options": [{"letter": "A", "en": "She was bored with her job.", "zh": "她对自己的工作感到厌倦。"}, {"letter": "B", "en": "She started a petition online.", "zh": "她在网上发起了请愿。"}, {"letter": "C", "en": "She was not qualified for her job.", "zh": "她不能胜任自己的工作。"}, {"letter": "D", "en": "She refused to wear high heels at work.", "zh": "她拒绝在工作时穿高跟鞋。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What did Nicola Thorp say about current formal work dress codes?", "stem_zh": "Nicola Thorp 对现行正式职场着装规范有何评价？", "options": [{"letter": "A", "en": "They are strict.", "zh": "它们很严格。"}, {"letter": "B", "en": "They are harmful.", "zh": "它们有害健康。"}, {"letter": "C", "en": "They are outdated.", "zh": "它们已经过时了。"}, {"letter": "D", "en": "They are unreasonable.", "zh": "它们不合理。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u4_4_9_Conversation", "unit": 4, "cat": "further", "code": "4-9 Conversation", "title": "商界求职挫折与梦想工作的得失", "badge": "原声听录", "dur": "03:15", "summary_zh": "好友 Lucia 与 Marcus 聊起近况。Marcus 最近正在商界找工作，但进展很不顺利：向十多家公司投递了简历却只拿到一次面试，面试时因紧张语速过快，最终职位给了更有经验的人。Lucia 安慰他失败是成功之母，并指出他能流利说两种语言（双语能力）是极大优势，还答应帮他打听招聘机会。谈到 Lucia 自己，她过去一年非常精彩，得到了梦寐以求的工作，薪资和额外福利（如医保、带薪休假、免费健身房会员）都很丰厚，唯一的缺点是业余时间很少，连周末也得加班，但她因为热爱工作并不介意。", "parts": [{"type": "mcq", "label": "进阶对话听力", "dur": "03:15", "directions_en": "Listen to a conversation and choose the best answer to each question you hear.", "directions_zh": "听一段对话，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What has the man been doing recently?", "stem_zh": "男士最近一直在做什么？", "options": [{"letter": "A", "en": "Doing many part-time jobs.", "zh": "做很多份兼职工作。"}, {"letter": "B", "en": "Attending a lot of interviews.", "zh": "参加了很多场面试。"}, {"letter": "C", "en": "Trying to find a job in business.", "zh": "努力在商界寻找一份工作。"}, {"letter": "D", "en": "Preparing for a foreign language exam.", "zh": "备考一门外语考试。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What does the woman say is the man's advantage?", "stem_zh": "女士说男士的优势是什么？", "options": [{"letter": "A", "en": "He can speak two languages fluently.", "zh": "他能流利地说两种语言。"}, {"letter": "B", "en": "He has achieved great success before.", "zh": "他以前取得过巨大成功。"}, {"letter": "C", "en": "He has a lot of work experience in business.", "zh": "他在商界拥有丰富的工作经验。"}, {"letter": "D", "en": "He has a very good educational background.", "zh": "他有非常优秀的教育背景。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What makes the past year incredible for the woman?", "stem_zh": "是什么让女士觉得过去一年非常精彩？", "options": [{"letter": "A", "en": "She has been promoted.", "zh": "她升职了。"}, {"letter": "B", "en": "She has had a stable job.", "zh": "她有了一份稳定的工作。"}, {"letter": "C", "en": "She has performed well at work.", "zh": "她在工作中表现出色。"}, {"letter": "D", "en": "She has been doing her dream job.", "zh": "她一直在做自己梦寐以求的工作。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What is the only disadvantage of the woman's job?", "stem_zh": "女士这份工作唯一的缺点是什么？", "options": [{"letter": "A", "en": "She doesn't have any perks.", "zh": "她没有任何额外福利。"}, {"letter": "B", "en": "She has very little free time left.", "zh": "她剩下的空闲时间极少。"}, {"letter": "C", "en": "She gets no paid time off when sick.", "zh": "她生病时没有带薪休假。"}, {"letter": "D", "en": "She has to commute long distances.", "zh": "她必须长途通勤。"}], "correct": ["B"], "multi": false, "explain": ""}]}]}, {"id": "u4_4_9_Passage", "unit": 4, "cat": "further", "code": "4-9 Passage", "title": "医院清洁工研究：赋予工作意义更快乐", "badge": "原声听录", "dur": "02:45", "summary_zh": "短文探讨在不辞职的情况下如何让自己对工作更满意。研究表明，把工作看作有意义的事能显著提升职场幸福感。研究团队跟踪观察并访谈了两组医院清洁工：第一组只把工作当成领薪水的差事（merely a paycheck），结果觉得无聊且毫无意义；第二组则把同样的清扫工作视为一种使命（a calling），积极与护士、病人和访客互动，从更宏观的角度认识到自己是在为病人康复和医院顺利运转做贡献。由此可见，从更广阔的视野看待工作，能带来更强的意义感和成就感。", "parts": [{"type": "mcq", "label": "进阶短文听力", "dur": "02:45", "directions_en": "Listen to a passage and choose the best answer to each question you hear.", "directions_zh": "听一段短文，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the speaker mainly talking about?", "stem_zh": "说话者主要在谈论什么？", "options": [{"letter": "A", "en": "How one can create a better life.", "zh": "一个人如何创造更美好的生活。"}, {"letter": "B", "en": "How one can be happier at work.", "zh": "一个人如何在工作中更快乐。"}, {"letter": "C", "en": "How one can succeed in their career.", "zh": "一个人如何在职业生涯中取得成功。"}, {"letter": "D", "en": "How one can communicate well with others.", "zh": "一个人如何与他人良好沟通。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What kind of people did the team of researchers study?", "stem_zh": "研究团队调研的是哪类人群？", "options": [{"letter": "A", "en": "Nurses.", "zh": "护士。"}, {"letter": "B", "en": "Doctors.", "zh": "医生。"}, {"letter": "C", "en": "Patients.", "zh": "病人。"}, {"letter": "D", "en": "Hospital cleaners.", "zh": "医院清洁工。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "Why did some cleaners think of their jobs as boring and meaningless?", "stem_zh": "为什么有些清洁工觉得自己的工作枯燥且毫无意义？", "options": [{"letter": "A", "en": "They didn't have any leisure time.", "zh": "他们没有任何休闲时间。"}, {"letter": "B", "en": "They got low pay and little respect.", "zh": "他们薪水低且很少受到尊重。"}, {"letter": "C", "en": "They worked only for the paycheck.", "zh": "他们工作仅仅是为了领薪水。"}, {"letter": "D", "en": "They worked more hours than others.", "zh": "他们比其他人工作时间更长。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u4_4_8_View_the_world", "unit": 4, "cat": "video", "code": "4-8 View the world", "title": "改变一生的瞬间：老师送的一副鼓槌", "badge": "视频听录", "dur": "03:00", "summary_zh": "感人励志短片讲述鼓手 Clint 10岁上学时的成长转折。Clint 并非学业困难，而是根本坐不住，上课时总是不自觉地敲桌子，遭到同学抱怨、老师训斥，甚至被送到校长办公室。校长让他回教室坐着压住双手，结果只坚持了5秒。一次课后，Mr. Jenson 老师把他留了下来，本以为要挨罚的 Clint 却听到老师温柔地问他是否想过打鼓，并从抽屉里拿出一副鼓槌送给他，说：“你不是个麻烦，我觉得你是个鼓手。”从此 Clint 爱上了打鼓，走遍世界巡演录音，靠打鼓赚齐大学学费，并领悟到“做世界上最优秀的人”与“做对世界最有益的人”的区别。", "parts": [{"type": "blank", "label": "视频问答题（4-8 Activity 1）", "directions": "Watch a video clip and answer the following questions.", "directions_zh": "观看视频片段并回答下列问题。", "items": [{"en": "1. What was the problem for Clint when he was in school?", "zh": "Clint 上学时有什么问题？", "ans": "He struggled holding still and couldn't help tapping in class.（坐不住，上课时忍不住敲桌面。）"}, {"en": "2. What did the principal tell Clint to do?", "zh": "校长让 Clint 怎么做？", "ans": "To try sitting on his hands when he went back to class.（回教室试着坐在双手上。）"}, {"en": "3. What did Mr. Jenson advise Clint to do?", "zh": "Jenson 老师建议 Clint 做什么？", "ans": "He advised Clint to consider playing the drums and said he was a drummer, not a problem.（建议他考虑打鼓，说“你不是麻烦，你是个鼓手”。）"}, {"en": "4. What did Mr. Jenson give Clint?", "zh": "Jenson 老师送了 Clint 什么？", "ans": "His very first pair of drumsticks.（人生第一副鼓槌。）"}, {"en": "5. How did Mr. Jenson's advice change Clint's life?", "zh": "Jenson 老师的建议如何改变了 Clint 的一生？", "ans": "He never put them down, toured worldwide, paid for college through drumming, and learned the difference between being the best in the world and being the best for the world.（他爱上打鼓、全球巡演、赚齐大学学费，并领悟“世界最好”与“对世界最有益”的区别。）"}]}]}, {"id": "u5_5_4_News_report_1", "unit": 5, "cat": "news", "code": "5-4 News report 1", "title": "青海冷湖“火星营地”", "badge": "官方答案", "dur": "02:11", "summary_zh": "新闻报道中国在青海省冷湖镇建成的“火星营地”（Mars Camp）：柴达木盆地西部红岩荒漠的地貌、岩石、沙土与气温酷似火星，被誉为“地球上最像火星的地方”。营地占地53333平方米，配有游客中心、火星社区和模拟基地，旨在让太空爱好者和专业人士体验火星环境、增进对火星的了解，广受大中小学欢迎。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:11", "directions_en": "Listen to News report 1 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the news report mainly about?", "stem_zh": "这篇新闻报道主要讲了什么？", "options": [{"letter": "A", "en": "The progress made in research on Mars.", "zh": "火星研究取得的进展。"}, {"letter": "B", "en": "China's newly-built \"Mars Camp\" in the desert.", "zh": "中国在沙漠中新建的“火星营地”。"}, {"letter": "C", "en": "The special natural features of western Qinghai.", "zh": "青海西部的独特自然风貌。"}, {"letter": "D", "en": "China's Mars exploration programs for the future.", "zh": "中国未来的火星探索计划。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What is the aim of the \"Mars Camp\"?", "stem_zh": "“火星营地”的目的是什么？", "options": [{"letter": "A", "en": "To promote local tourism.", "zh": "为了促进当地旅游业。"}, {"letter": "B", "en": "To expand research facilities.", "zh": "为了扩建科研设施。"}, {"letter": "C", "en": "To help better understand Mars.", "zh": "为了帮助人们更好地了解火星。"}, {"letter": "D", "en": "To carry out research on planets.", "zh": "为了开展行星研究。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u5_5_4_News_report_2", "unit": 5, "cat": "news", "code": "5-4 News report 2", "title": "全球首颗木质微型卫星实验（Woodsat）", "badge": "官方答案", "dur": "02:05", "summary_zh": "新闻介绍一项先锋项目——计划发射边长仅10厘米的微型木质卫星“Woodsat”，以检验木材等可重复使用材料是否适用于太空探索。研发团队此前已用气象气球将其测试模型送入平流层开展近3小时试验，系统和相机表现良好；待正式入轨后，科学家将监测其抵御太空极寒、酷热与真空环境的能力。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:05", "directions_en": "Listen to News report 2 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the aim of the pioneer project?", "stem_zh": "这项先锋项目的目的是什么？", "options": [{"letter": "A", "en": "To get ahead in the new space race.", "zh": "为了在新一轮太空竞赛中抢占先机。"}, {"letter": "B", "en": "To lower the cost of satellite-making.", "zh": "为了降低卫星制造成本。"}, {"letter": "C", "en": "To monitor weather conditions in space.", "zh": "为了监测太空天气状况。"}, {"letter": "D", "en": "To see if wood is usable in space exploration.", "zh": "为了检验木材是否可用于太空探索。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What will researchers do once the satellite is in orbit?", "stem_zh": "卫星进入轨道后，研究人员会做什么？", "options": [{"letter": "A", "en": "Test how it performs.", "zh": "测试它的运行性能。"}, {"letter": "B", "en": "Collect data about planets.", "zh": "收集关于行星的数据。"}, {"letter": "C", "en": "See how it stands up to space conditions.", "zh": "观察它如何承受太空极端环境。"}, {"letter": "D", "en": "Observe how it moves around the Earth.", "zh": "观察它如何绕地球运行。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u5_5_4_News_report_3", "unit": 5, "cat": "news", "code": "5-4 News report 3", "title": "NASA 地球科学专家与公民科学教育", "badge": "官方答案", "dur": "02:39", "summary_zh": "新闻介绍 NASA 高级地球科学专家 Brian Campbell 的科普事业：他最初是一名高中科学教师，如今将教学热情投入面向全球公众的公民科学和教育项目（如 GLOBE Observer，让全球公众采集云层、树木、地表覆盖甚至蚊子栖息地等数据），每年与100多个国家的学生互动，并寄语热爱科学的年轻人追随热爱、无惧失败。", "parts": [{"type": "mcq", "label": "选择题", "dur": "02:39", "directions_en": "Listen to News report 3 and choose the best answer to each question you hear.", "directions_zh": "听新闻报道 3，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What do we learn about Brian Campbell from the news report?", "stem_zh": "从新闻报道中我们了解到关于 Brian Campbell 的什么信息？", "options": [{"letter": "A", "en": "He is a well-known geographer.", "zh": "他是一位著名的地理学家。"}, {"letter": "B", "en": "He used to be an astronaut at NASA.", "zh": "他曾是 NASA 的宇航员。"}, {"letter": "C", "en": "He began his career as a science teacher.", "zh": "他的职业生涯始于一名科学教师。"}, {"letter": "D", "en": "He is enthusiastic about teaching physics.", "zh": "他热衷于教授物理。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "Who are the target audience of Campbell's science programs?", "stem_zh": "Campbell 科学项目的目标受众是谁？", "options": [{"letter": "A", "en": "People from all over the world.", "zh": "来自世界各地的人们。"}, {"letter": "B", "en": "Science teachers and students.", "zh": "科学教师和学生。"}, {"letter": "C", "en": "Citizen scientists around the world.", "zh": "世界各地的公民科学家。"}, {"letter": "D", "en": "Teenagers passionate about science.", "zh": "热爱科学的青少年。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What is Campbell's advice to young people interested in science?", "stem_zh": "Campbell 给对科学感兴趣的年轻人什么建议？", "options": [{"letter": "A", "en": "They should never stop learning.", "zh": "他们应该永不停止学习。"}, {"letter": "B", "en": "They should follow their passions.", "zh": "他们应该追随自己的热爱。"}, {"letter": "C", "en": "They should not give up their dreams.", "zh": "他们不应该放弃梦想。"}, {"letter": "D", "en": "They should start learning science early.", "zh": "他们应该尽早开始学习科学。"}], "correct": ["B"], "multi": false, "explain": ""}]}]}, {"id": "u5_5_5_Conversation_1", "unit": 5, "cat": "conv", "code": "5-5 Conversation 1", "title": "中国航天命名的文化与浪漫（嫦娥·玉兔·祝融·神舟）", "badge": "官方+听录", "dur": "03:46", "summary_zh": "Laura 和陈教授（Professor Chen）聊起中国最新发射的空间站舱段，并对中国航天任务和飞船独特而富有诗意的命名很感兴趣。陈教授向她逐一讲解了这些名字深厚的中华文化底蕴：“嫦娥”是中国探月工程与月球着陆器的名字，源自中国月亮女神；“玉兔”是月球车的名字，即陪伴嫦娥的玉兔；“祝融”是火星车的名字，因为火星在中文里意为火之行星，而祝融是中国传统故事中的火神；“神舟”是载人飞船的名字，“舟”指轻快的小船，“神”意为神圣非凡，寓意神圣而强大。最后两人赞叹这些名字展现了中国人的浪漫情怀。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:46", "directions_en": "Listen to Conversation 1 and choose the best answer to each question you hear.", "directions_zh": "听对话 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the conversation mainly about?", "stem_zh": "这段对话主要讲了什么？", "options": [{"letter": "A", "en": "China's efforts in space exploration.", "zh": "中国在太空探索中的努力。"}, {"letter": "B", "en": "China's space achievements in recent years.", "zh": "中国近年来的航天成就。"}, {"letter": "C", "en": "The naming of China's space missions and spaceships.", "zh": "中国航天任务和飞船的命名。"}, {"letter": "D", "en": "The history of China's space missions and spaceships.", "zh": "中国航天任务和飞船的历史。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What does the woman think of the names of China's space missions and spaceships?", "stem_zh": "女士对中国航天任务和飞船的名字有何评价？", "options": [{"letter": "A", "en": "They are unique.", "zh": "它们非常独特。"}, {"letter": "B", "en": "They are artistic.", "zh": "它们很有艺术感。"}, {"letter": "C", "en": "They are amazing.", "zh": "它们令人惊叹。"}, {"letter": "D", "en": "They are impressive.", "zh": "它们令人印象深刻。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What does the man say about the names of China's space missions and spaceships?", "stem_zh": "男士对中国航天任务和飞船的名字是怎么说的？", "options": [{"letter": "A", "en": "It is difficult to name them.", "zh": "给它们命名很困难。"}, {"letter": "B", "en": "It is easy to remember the names.", "zh": "这些名字很容易记住。"}, {"letter": "C", "en": "The names have rich cultural meanings.", "zh": "这些名字蕴含丰富的文化内涵。"}, {"letter": "D", "en": "The names show the Chinese people's wisdom.", "zh": "这些名字展现了中国人民的智慧。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What does the name of Shenzhou convey?", "stem_zh": "“神舟”这个名字传达了什么寓意？", "options": [{"letter": "A", "en": "Something divine and powerful.", "zh": "神圣而强大的寓意。"}, {"letter": "B", "en": "Something magical and interesting.", "zh": "神奇而有趣的寓意。"}, {"letter": "C", "en": "Something mysterious and romantic.", "zh": "神秘而浪漫的寓意。"}, {"letter": "D", "en": "Something legendary and wonderful.", "zh": "传奇而美妙的寓意。"}], "correct": ["A"], "multi": false, "explain": ""}]}, {"type": "blank", "label": "Part 2 · 听音补全句子（5-5 Conv 1-2）", "directions": "Listen to Conversation 1 again and complete the following sentences with what you hear.", "directions_zh": "再听一遍对话 1，根据听到的内容补全句子。", "items": [{"en": "1. Chang'e: China's moon 1) ______ and moon landers. It is the name of the Chinese 2) ______.", "zh": "“嫦娥”：中国的月球 1) ______ 与月球着陆器，源自中国 2) ______ 的名字。", "ans": "1) exploration project（探月工程）；2) moon goddess（月亮女神）"}, {"en": "2. Yutu: China's 3) ______. It is the rabbit 4) ______ Chang'e.", "zh": "“玉兔”：中国的 3) ______，是 4) ______ 嫦娥的那只兔子。", "ans": "3) lunar rovers（月球车）；4) keeping company with（陪伴）"}, {"en": "3. Zhurong: China's 5) ______. It is 6) ______ in traditional Chinese stories.", "zh": "“祝融”：中国的 5) ______，是中国传统故事中的 6) ______。", "ans": "5) Mars rover（火星车）；6) the God of Fire（火神）"}, {"en": "4. Shenzhou: China's 7) ______. Zhou refers to small boats that are 8) ______; Shen means 9) ______.", "zh": "“神舟”：中国的 7) ______；“舟”指 8) ______ 的小船，“神”意为 9) ______。", "ans": "7) spaceships（飞船）；8) light and fast（轻盈快捷）；9) divine（神圣的）"}]}]}, {"id": "u5_5_5_Conversation_2", "unit": 5, "cat": "conv", "code": "5-5 Conversation 2", "title": "宇航员返回地球后的重力适应与康复", "badge": "官方+听录", "dur": "03:15", "summary_zh": "主持人 Claire 采访从空间站返回地球已有7个月的宇航员 Michael。Michael 表示自己已经重新适应了地球上的正常生活。谈及返回地球最奇特的体验，他认为是从微重力重新适应重力：刚回来时他甚至担心自己站不起来、走不了路，而且忘了物体有多重，一本1磅的小书拿在手里仿佛重达50磅。得益于任务前的高强度准备和在轨期间的体育锻炼，他返回时身体状态总体不错。返回后的前三周他在医生和运动专家的照护下恢复，之后持续向科研人员提供数据以监测健康。尽管回到了地球，他踏上返程的那一刻就开始想念太空，并期待再次重返太空。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:15", "directions_en": "Listen to Conversation 2 and choose the best answer to each question you hear.", "directions_zh": "听对话 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What do we learn about the man from the conversation?", "stem_zh": "从对话中我们了解到关于男士的什么情况？", "options": [{"letter": "A", "en": "He has readjusted to life on Earth.", "zh": "他已经重新适应了地球上的生活。"}, {"letter": "B", "en": "He returned to the Earth five months ago.", "zh": "他五个月前返回了地球。"}, {"letter": "C", "en": "He spent seven months in the space station.", "zh": "他在空间站待了七个月。"}, {"letter": "D", "en": "He found life in the space station amazing.", "zh": "他觉得空间站里的生活很奇妙。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What was the strangest thing about coming back to the Earth according to the man?", "stem_zh": "在男士看来，返回地球最奇特的事情是什么？", "options": [{"letter": "A", "en": "Readjustment to gravity.", "zh": "重新适应重力。"}, {"letter": "B", "en": "Psychological reconstruction.", "zh": "心理重建。"}, {"letter": "C", "en": "Regaining the sense of balance.", "zh": "恢复平衡感。"}, {"letter": "D", "en": "Adapting to the new daily routine.", "zh": "适应新的日常生活节奏。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What helped the man stay in good shape?", "stem_zh": "是什么帮助男士保持良好身体状态？", "options": [{"letter": "A", "en": "A healthy diet and regular exercise.", "zh": "健康饮食和规律运动。"}, {"letter": "B", "en": "Physical and psychological preparation.", "zh": "身体和心理准备。"}, {"letter": "C", "en": "Intense preparation and physical exercise.", "zh": "高强度准备和体能锻炼。"}, {"letter": "D", "en": "Professional medical services and a stable mood.", "zh": "专业医疗服务和稳定情绪。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What happened to the man in the first three weeks after his return?", "stem_zh": "男士返回地球后的前三周经历了什么？", "options": [{"letter": "A", "en": "He was under the care of family members.", "zh": "他由家人照料。"}, {"letter": "B", "en": "He was under the supervision of researchers.", "zh": "他接受研究人员的监护。"}, {"letter": "C", "en": "He was under the care of doctors and exercise specialists.", "zh": "他接受医生和运动专家的照护。"}, {"letter": "D", "en": "He was under the supervision of space experts and educators.", "zh": "他接受航天专家和教育工作者的指导。"}], "correct": ["C"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 判断正误（5-5 Conv 2-2）", "dur": "01:44", "directions_en": "Listen to Conversation 2 again and decide whether the following statements are true or false.", "directions_zh": "再听一遍对话 2，判断下列陈述正误（True / False）。", "questions": [{"num": 1, "stem_en": "Upon returning to the Earth, the man feared that he wouldn't be able to walk.", "stem_zh": "刚返回地球时，男士担心自己会走不了路。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "刚返回地球时担心自己站不起来、无法行走"}, {"num": 2, "stem_en": "When the man got back, he had forgotten how heavy things are.", "stem_zh": "男士回来时，已经忘了东西有多重。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "忘了东西有多重，1磅的小书感觉像50磅"}, {"num": 3, "stem_en": "The man continued to provide data to doctors and exercise specialists after the first three weeks on Earth.", "stem_zh": "回到地球三周后，男士继续向医生和运动专家提供数据。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["B"], "multi": false, "explain": "前三周由医生和运动专家照护，之后是向科研人员（researchers）提供数据，而非医生和运动专家"}, {"num": 4, "stem_en": "Although he is back on Earth, the man still misses space.", "stem_zh": "尽管回到了地球，男士仍然想念太空。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "启程回家那一刻起就开始想念太空"}]}]}, {"id": "u5_5_6_Passage_1", "unit": 5, "cat": "passage", "code": "5-6 Passage 1", "title": "全球主要航天机构巡礼（NASA/ESA/ISRO/JAXA等）", "badge": "官方+听录", "dur": "03:37", "summary_zh": "短文介绍现代太空时代的显著特征——越来越多国家与商业航天力量参与太空探索。先简述全球三大知名航天机构：美国 NASA、俄罗斯 Roscosmos 和中国国家航天局 CNSA，美俄中也是目前仅有的三个将宇航员送入太空并建成空间站的国家。接着重点介绍另外三大主要航天机构：① 欧洲空间局 ESA（1975年成立，总部巴黎，由22个成员国组成的政府间组织，预算居全球第三）；② 印度空间研究组织 ISRO（1962年成立，总部班加罗尔，最早的国家航天机构之一，计划研发可重复使用运载火箭并尽快实现载人航天）；③ 日本宇宙航空研究开发机构 JAXA（2003年合并组建，总部东京，管理太空探索与电信项目，尤其关注小行星探测）。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "03:37", "directions_en": "Listen to Passage 1 and choose the best answer to each question you hear.", "directions_zh": "听短文 1，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What is the defining characteristic of the modern space age?", "stem_zh": "现代太空时代的显著特征是什么？", "options": [{"letter": "A", "en": "Space travel is getting more and more attention.", "zh": "太空旅行正受到越来越多关注。"}, {"letter": "B", "en": "Space exploration is a priority in many countries.", "zh": "太空探索在许多国家是优先事项。"}, {"letter": "C", "en": "Many countries are participating in space exploration.", "zh": "许多国家正在参与太空探索。"}, {"letter": "D", "en": "Many space agencies have sent astronauts into space.", "zh": "许多航天机构已将宇航员送入太空。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What do we learn about the European Space Agency from the passage?", "stem_zh": "从短文中我们了解到关于欧洲空间局（ESA）的什么信息？", "options": [{"letter": "A", "en": "It includes 20 members from Europe.", "zh": "它包含20个欧洲成员国。"}, {"letter": "B", "en": "It is an intergovernmental organization.", "zh": "它是一个政府间组织。"}, {"letter": "C", "en": "It aims to develop telecommunications.", "zh": "它旨在发展电信事业。"}, {"letter": "D", "en": "It is based in several European cities.", "zh": "它的总部设在多个欧洲城市。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What does the passage say about the Indian Space Research Organization?", "stem_zh": "短文对印度空间研究组织（ISRO）说了些什么？", "options": [{"letter": "A", "en": "It has a special interest in asteroid exploration.", "zh": "它对小行星探测有特殊兴趣。"}, {"letter": "B", "en": "It already has the capacity for human space flight.", "zh": "它已经具备载人航天能力。"}, {"letter": "C", "en": "It has the third largest budget of all space agencies.", "zh": "它的预算在所有航天机构中位居第三。"}, {"letter": "D", "en": "It is one of the earliest state space agencies in existence.", "zh": "它是现存最早的国家航天机构之一。"}], "correct": ["D"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 航天机构配对（5-6 Passage 1-3）", "dur": "02:28", "directions_en": "Listen to Passage 1 again and choose the space agencies for the facts.", "directions_zh": "再听一遍短文 1，为下列事实选择对应的航天机构。", "questions": [{"num": 1, "stem_en": "________ has built a space station.", "stem_zh": "________ 建成了空间站。", "options": [{"letter": "A", "en": "NASA", "zh": "美国国家航空航天局（NASA）"}, {"letter": "B", "en": "Roscosmos", "zh": "俄罗斯联邦航天局（Roscosmos）"}, {"letter": "C", "en": "JAXA", "zh": "日本宇宙航空研究开发机构（JAXA）"}, {"letter": "D", "en": "ISRO", "zh": "印度空间研究组织（ISRO）"}, {"letter": "E", "en": "CNSA", "zh": "中国国家航天局（CNSA）"}, {"letter": "F", "en": "ESA", "zh": "欧洲空间局（ESA）"}], "correct": ["A", "B", "E"], "multi": true, "explain": "美 NASA、俄 Roscosmos、中 CNSA 均建成空间站"}, {"num": 2, "stem_en": "________ has the third largest budget of all space agencies around the world.", "stem_zh": "________ 的预算在全球所有航天机构中排名第三。", "options": [{"letter": "A", "en": "NASA", "zh": "美国国家航空航天局（NASA）"}, {"letter": "B", "en": "Roscosmos", "zh": "俄罗斯联邦航天局（Roscosmos）"}, {"letter": "C", "en": "JAXA", "zh": "日本宇宙航空研究开发机构（JAXA）"}, {"letter": "D", "en": "ISRO", "zh": "印度空间研究组织（ISRO）"}, {"letter": "E", "en": "CNSA", "zh": "中国国家航天局（CNSA）"}, {"letter": "F", "en": "ESA", "zh": "欧洲空间局（ESA）"}], "correct": ["F"], "multi": false, "explain": "ESA 预算全球第三"}, {"num": 3, "stem_en": "________ aims to develop a reusable launch vehicle and the capacity for human space flight soon.", "stem_zh": "________ 计划尽快研发可重复使用运载火箭并具备载人航天能力。", "options": [{"letter": "A", "en": "NASA", "zh": "美国国家航空航天局（NASA）"}, {"letter": "B", "en": "Roscosmos", "zh": "俄罗斯联邦航天局（Roscosmos）"}, {"letter": "C", "en": "JAXA", "zh": "日本宇宙航空研究开发机构（JAXA）"}, {"letter": "D", "en": "ISRO", "zh": "印度空间研究组织（ISRO）"}, {"letter": "E", "en": "CNSA", "zh": "中国国家航天局（CNSA）"}, {"letter": "F", "en": "ESA", "zh": "欧洲空间局（ESA）"}], "correct": ["D"], "multi": false, "explain": "ISRO 计划研发可复用火箭并实现载人航天"}, {"num": 4, "stem_en": "________ manages a lot of different projects related to space exploration and telecommunications.", "stem_zh": "________ 管理着众多与太空探索和电信相关的项目。", "options": [{"letter": "A", "en": "NASA", "zh": "美国国家航空航天局（NASA）"}, {"letter": "B", "en": "Roscosmos", "zh": "俄罗斯联邦航天局（Roscosmos）"}, {"letter": "C", "en": "JAXA", "zh": "日本宇宙航空研究开发机构（JAXA）"}, {"letter": "D", "en": "ISRO", "zh": "印度空间研究组织（ISRO）"}, {"letter": "E", "en": "CNSA", "zh": "中国国家航天局（CNSA）"}, {"letter": "F", "en": "ESA", "zh": "欧洲空间局（ESA）"}], "correct": ["C"], "multi": false, "explain": "JAXA 管理太空探索与电信项目"}]}]}, {"id": "u5_5_6_Passage_2", "unit": 5, "cat": "passage", "code": "5-6 Passage 2", "title": "“倾听太阳”：通过太阳振动探究恒星内部", "badge": "官方+听录", "dur": "02:44", "summary_zh": "短文介绍欧洲空间局（ESA）与美国国家航空航天局（NASA）耗时20多年合作取得的一项科研突破：科学家利用特制观测设备测量太阳发出的振动（vibrations），发现太阳会发出一种类似心跳声（beating of the heart）的低沉声音。他们处理了40天的观测数据，剔除航天器运动干扰、筛选清晰声波并加速音频，使其进入人耳可听范围。除“听见太阳”外，科学家还观测到太阳内部巨大的物质流，终于开始理解太阳的复杂结构。这项技术为人类提供了窥探太阳内部的途径，同类方法还可用于观测和研究其他恒星。", "parts": [{"type": "mcq", "label": "Part 1 · 单选题", "dur": "02:44", "directions_en": "Listen to Passage 2 and choose the best answer to each question you hear.", "directions_zh": "听短文 2，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What did scientists measure in order to listen to the sun?", "stem_zh": "为了“倾听”太阳，科学家测量了什么？", "options": [{"letter": "A", "en": "Rays from the sun.", "zh": "来自太阳的光线。"}, {"letter": "B", "en": "Vibrations from the sun.", "zh": "来自太阳的振动。"}, {"letter": "C", "en": "Eruptions from the sun.", "zh": "来自太阳的爆发。"}, {"letter": "D", "en": "Waves around the sun.", "zh": "太阳周围的波浪。"}], "correct": ["B"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What have scientists discovered about the sun?", "stem_zh": "科学家关于太阳发现了什么？", "options": [{"letter": "A", "en": "The sun can make a sound.", "zh": "太阳能够发出声音。"}, {"letter": "B", "en": "There is a new wave inside the sun.", "zh": "太阳内部有一种新波。"}, {"letter": "C", "en": "The sun's activities have intensified.", "zh": "太阳活动加剧了。"}, {"letter": "D", "en": "The sun's eruptions have become frequent.", "zh": "太阳爆发变得频繁。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What is the significance of the discovery?", "stem_zh": "这一发现的意义是什么？", "options": [{"letter": "A", "en": "It helps people better protect the Earth.", "zh": "它帮助人们更好地保护地球。"}, {"letter": "B", "en": "It provides a new device to zoom inside the sun.", "zh": "它提供了可直接放大观测太阳内部的新设备。"}, {"letter": "C", "en": "It helps scientists observe and study other stars.", "zh": "它帮助科学家观测和研究其他恒星。"}, {"letter": "D", "en": "It offers a straightforward way to look inside the sun.", "zh": "它提供了一种直接观测太阳内部的方法。"}], "correct": ["C"], "multi": false, "explain": ""}]}, {"type": "mcq", "label": "Part 2 · 判断正误（5-6 Passage 2-3）", "dur": "01:40", "directions_en": "Listen to Passage 2 again and decide whether the following statements are true or false.", "directions_zh": "再听一遍短文 2，判断下列陈述正误（True / False）。", "questions": [{"num": 1, "stem_en": "The sun makes a low sound similar to the rhythm of a song.", "stem_zh": "太阳发出的低沉声音类似歌曲的节奏。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["B"], "multi": false, "explain": "太阳发出的低沉声音类似心跳（beating of the heart），而非歌曲节奏（rhythm of a song）"}, {"num": 2, "stem_en": "Scientists processed sound waves so that they fell in the range that humans can hear.", "stem_zh": "科学家处理了声波，使其落入人类能听到的频段。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "科学家加速并处理了声波数据，使其落入人类可听频段"}, {"num": 3, "stem_en": "Scientists have been able to see huge rivers of material from the sun flowing around.", "stem_zh": "科学家已经能够观测到太阳巨大的物质流在流动。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["A"], "multi": false, "explain": "科学家还观测到了太阳中巨大的物质流在流动"}, {"num": 4, "stem_en": "Scientists had already understood how complex the sun is before the discovery.", "stem_zh": "在此次发现之前，科学家就已经理解了太阳有多复杂。", "options": [{"letter": "A", "en": "True.", "zh": "正确。"}, {"letter": "B", "en": "False.", "zh": "错误。"}], "correct": ["B"], "multi": false, "explain": "原文说科学家“终于开始理解”（finally starting to understand），此前并未真正理解"}]}]}, {"id": "u5_5_9_News_report", "unit": 5, "cat": "further", "code": "5-9 News report", "title": "武汉大学学生为主研制的“启明星一号”微纳卫星", "badge": "原声听录", "dur": "02:07", "summary_zh": "新闻报道2月27日上午，由武汉大学研制的微纳卫星“启明星一号”（Qimingxing-1）搭乘长征八号遥二火箭在海南文昌航天发射场成功入轨，被誉为我国首颗以学生为主研制的卫星。该枚火箭共搭载22颗卫星，创下当时中国一箭多星新纪录。“启明星一号”重仅19.2公斤，将用于湖北水资源环境监测预警，并作为综合空间实验平台（space laboratory platform）用于科研与应用。项目历时3年，由武大师生团队完成，50余名本硕博学生参与了设计、研发与测试。", "parts": [{"type": "mcq", "label": "进阶新闻听力", "dur": "02:07", "directions_en": "Listen to a news report and choose the best answer to each question you hear.", "directions_zh": "听一段新闻报道，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What do we learn about the Qimingxing-1 satellite from the news report?", "stem_zh": "从新闻报道中我们了解到关于“启明星一号”卫星的什么信息？", "options": [{"letter": "A", "en": "It is large and heavy.", "zh": "它体积庞大且很重。"}, {"letter": "B", "en": "It is a navigation satellite.", "zh": "它是一颗导航卫星。"}, {"letter": "C", "en": "It is the first micro-nano satellite.", "zh": "它是第一颗微纳卫星。"}, {"letter": "D", "en": "It was developed mostly by students.", "zh": "它主要由学生研制。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What will the Qimingxing-1 satellite function as?", "stem_zh": "“启明星一号”卫星将发挥什么功能？", "options": [{"letter": "A", "en": "A weather forecaster.", "zh": "气象预报器。"}, {"letter": "B", "en": "A space research center.", "zh": "太空研究中心。"}, {"letter": "C", "en": "A space laboratory platform.", "zh": "空间实验室平台。"}, {"letter": "D", "en": "A telecommunications satellite.", "zh": "通信卫星。"}], "correct": ["C"], "multi": false, "explain": ""}]}]}, {"id": "u5_5_9_Conversation", "unit": 5, "cat": "further", "code": "5-9 Conversation", "title": "太空探索值得吗？医疗科技·卫星·小行星防御", "badge": "原声听录", "dur": "03:22", "summary_zh": "男士起初质疑为何要投入巨资和精力开展太空项目，认为地球上还有许多问题亟待解决。Emma 坦言自己曾经也有同样疑问，但看完一部太空探索纪录片后彻底改变了想法，坚信太空探索十分值得。她列举了三大理由：第一，太空科技催生了人工心脏泵（heart pumps）、激光眼科手术、空气净化器乃至手机微型摄像头等造福人类健康与现代生活的创新；第二，在轨卫星支撑着互联网、天气预报和 GPS 导航；第三，太空探索有助于人类防范小行星撞击地球的威胁。听完后男士被说服，认同太空探索是值得的。", "parts": [{"type": "mcq", "label": "进阶对话听力", "dur": "03:22", "directions_en": "Listen to a conversation and choose the best answer to each question you hear.", "directions_zh": "听一段对话，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What are the speakers mainly talking about?", "stem_zh": "说话者主要在谈论什么？", "options": [{"letter": "A", "en": "The significance of space programs.", "zh": "太空项目的重要意义。"}, {"letter": "B", "en": "The potential risks of space exploration.", "zh": "太空探索的潜在风险。"}, {"letter": "C", "en": "The prospects of life-saving medical equipment.", "zh": "救生医疗设备的前景。"}, {"letter": "D", "en": "The impacts of space exploration on life science.", "zh": "太空探索对生命科学的影响。"}], "correct": ["A"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What made the woman change her attitude toward space programs?", "stem_zh": "是什么让女士改变了对太空项目的态度？", "options": [{"letter": "A", "en": "A movie about scientific discoveries.", "zh": "一部关于科学发现的电影。"}, {"letter": "B", "en": "An astronaut's lecture given from space.", "zh": "宇航员从太空讲授的课程。"}, {"letter": "C", "en": "A documentary series on space exploration.", "zh": "一部关于太空探索的系列纪录片。"}, {"letter": "D", "en": "A TV documentary on scientific exploration.", "zh": "一部关于科学探索的电视纪录片。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What does the woman want to show by using heart pumps as an example?", "stem_zh": "女士举人工心脏泵的例子想说明什么？", "options": [{"letter": "A", "en": "Astronauts may also face health problems in space.", "zh": "宇航员在太空也可能面临健康问题。"}, {"letter": "B", "en": "Some medical equipment was invented by astronauts.", "zh": "有些医疗设备是宇航员发明的。"}, {"letter": "C", "en": "Space exploration has benefited health and medicine.", "zh": "太空探索造福了医疗与健康领域。"}, {"letter": "D", "en": "Heart pumps keep people alive during a heart surgery.", "zh": "人工心脏泵在心脏手术中维持患者生命。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 4, "stem_en": "What opinion does the man express at the end of the conversation?", "stem_zh": "男士在对话结尾表达了什么观点？", "options": [{"letter": "A", "en": "Space exploration is worthwhile.", "zh": "太空探索是值得的。"}, {"letter": "B", "en": "People should further explore space.", "zh": "人类应该进一步探索太空。"}, {"letter": "C", "en": "Space exploration is time-consuming.", "zh": "太空探索非常耗时。"}, {"letter": "D", "en": "People should better protect the Earth.", "zh": "人类应该更好地保护地球。"}], "correct": ["A"], "multi": false, "explain": ""}]}]}, {"id": "u5_5_9_Passage", "unit": 5, "cat": "further", "code": "5-9 Passage", "title": "价值5000万美元的太空旅游体验", "badge": "原声听录", "dur": "03:03", "summary_zh": "短文介绍太空旅游（space tourism）的现状与体验，重点以美国旅行社 Space Adventures 的项目为例。太空之旅并非简单买票就能出发，而是要提前数月开展高强度训练（intensive training），涵盖零重力操作、飞行控制和生存训练。旅程可按游客需求定制（科研或探险），其中一大亮点是可以造访国际空间站（International Space Station），与职业宇航员同吃同住同工作10天以上。实际上，体检、身高（160–185cm）、体重（50–95kg）等其他门槛比办理外国签证还简单，对大多数人来说唯一的障碍就是高昂费用——一张入轨并探访国际空间站的船票估计高达5000万美元。", "parts": [{"type": "mcq", "label": "进阶短文听力", "dur": "03:03", "directions_en": "Listen to a passage and choose the best answer to each question you hear.", "directions_zh": "听一段短文，为每道听到的题目选择最佳答案。", "questions": [{"num": 1, "stem_en": "What does the space trip offered by Space Adventures start with?", "stem_zh": "Space Adventures 提供的太空之旅以什么开始？", "options": [{"letter": "A", "en": "Getting a visa.", "zh": "办理签证。"}, {"letter": "B", "en": "Buying a ticket.", "zh": "购买船票。"}, {"letter": "C", "en": "Intensive training.", "zh": "高强度训练。"}, {"letter": "D", "en": "Making a travel plan.", "zh": "制定旅行计划。"}], "correct": ["C"], "multi": false, "explain": ""}, {"num": 2, "stem_en": "What is one of the great things about the space trip with Space Adventures?", "stem_zh": "参加 Space Adventures 太空之旅的一大亮点是什么？", "options": [{"letter": "A", "en": "It is an exciting adventure.", "zh": "这是一场刺激的冒险。"}, {"letter": "B", "en": "It helps with scientific research.", "zh": "它有助于科学研究。"}, {"letter": "C", "en": "People can see the outer space.", "zh": "人们可以看到外太空。"}, {"letter": "D", "en": "People can visit the International Space Station.", "zh": "人们可以造访国际空间站。"}], "correct": ["D"], "multi": false, "explain": ""}, {"num": 3, "stem_en": "What is the only obstacle to a space trip for most people?", "stem_zh": "对大多数人来说，太空之旅唯一的障碍是什么？", "options": [{"letter": "A", "en": "The cost.", "zh": "费用。"}, {"letter": "B", "en": "Their health.", "zh": "他们的健康状况。"}, {"letter": "C", "en": "Their height.", "zh": "他们的身高。"}, {"letter": "D", "en": "Their weight.", "zh": "他们的体重。"}], "correct": ["A"], "multi": false, "explain": ""}]}]}, {"id": "u5_5_8_View_the_world", "unit": 5, "cat": "video", "code": "5-8 View the world", "title": "四种前沿太空垃圾清理技术", "badge": "视频听录", "dur": "01:34", "summary_zh": "科普短片聚焦近地轨道日益严峻的太空垃圾问题（现有约6000颗卫星，不到一半仍在运行，此外还有多达百万片1–10厘米的碎片，高速飞行且可能引发连锁碰撞的“凯斯勒效应”），并介绍了四种前沿太空清理技术：① ClearSpace-1 航天器，配备先进摄像头识别目标与机械捕获臂抓取退役卫星，再降轨至180公里靠空气摩擦烧毁；② 可展开捕获网（deployable net），网住太空垃圾后下降直至烧毁；③ 等离子体束（plasma beam），将垃圾推入更低轨道使其解体；④ 离轨帆（sails），无需推进器即可逐步将卫星带离轨道。", "parts": [{"type": "blank", "label": "视频填空题（5-8 Activity 1）", "directions": "Watch a video clip and fill in the blanks with what you hear.", "directions_zh": "观看视频片段，根据听到的内容填空。", "items": [{"en": "ClearSpace-1 — It will feature advanced 1) ______ to recognize objects and robotic 2) ______.", "zh": "清空太空-1号：配备先进 1) ______ 识别目标，并装有机械 2) ______。", "ans": "1) cameras（摄像头）；2) capture arms（捕获臂）"}, {"en": "A deployable net — It 3) ______ objects and then descends until they 4) ______.", "zh": "可展开捕获网：它 3) ______ 太空物体，随后下降直至它们 4) ______。", "ans": "3) traps（捕获/网住）；4) burn up（烧毁）"}, {"en": "A plasma beam — It 5) ______ into a lower orbit where it disintegrates.", "zh": "等离子体束：它 5) ______ 至更低轨道，使其在那里解体。", "ans": "5) pushes the junk（将垃圾推入）"}, {"en": "Sails — They could gradually take the satellites 6) ______ without the need for thrusters.", "zh": "离轨帆：无需推进器，即可逐步将卫星带 6) ______。", "ans": "6) out of orbit（离开轨道）"}]}]}], "translation": [{"id": "t_u3_c1", "unit": 3, "type": "c2e", "badge": "Section C 必修 · 官方译文", "code": "U3 Task 1", "title": "丽江古城（The Old Town of Lijiang）", "src": "丽江古城坐落在玉龙雪山（Yulong Snow Mountain）脚下，是一座风景秀丽的历史文化名城，也是我国保存完好的少数民族古城之一。随着丽江旅游业的发展，到丽江古城观光游览的中外游客日益增多。1997年12月，丽江古城申报世界文化遗产（World Cultural Heritage Site）获得成功，成为中国第一批被列入世界文化遗产名录的历史文化名城。", "ans": "The Old Town of Lijiang, located at the foot of Yulong Snow Mountain, is a town of scenic beauty, known for its history and culture. It is also one of China's well-preserved old towns of ethnic minority groups. With the boom in Lijiang's tourism, the Old Town of Lijiang is receiving a growing number of tourists from home and abroad. In December 1997, the Old Town succeeded in applying to be recognized as a World Cultural Heritage Site, becoming one of the first noted historical and cultural cities in China to be included on the World Cultural Heritage List.", "kp": [["be located at the foot of ...", "坐落在……脚下"], ["a town of scenic beauty", "风景秀丽的小城"], ["well-preserved old towns of ethnic minority groups", "保存完好的少数民族古城"], ["with the boom in ... tourism", "随着……旅游业的蓬勃发展"], ["from home and abroad", "中外/国内外"], ["succeed in applying to be recognized as ...", "成功申报……"], ["be included on the World Cultural Heritage List", "被列入世界文化遗产名录"]]}, {"id": "t_u3_c2", "unit": 3, "type": "e2c", "badge": "Section C 必修 · 官方译文", "code": "U3 Task 2", "title": "水城威尼斯（Venice）", "src": "Venice is the world's famous island city in northern Italy. Founded in the 5th century, Venice became a major maritime power in the 10th century. In the Middle Ages and the Renaissance, Venice was a major center for commerce and trade, and became an extremely wealthy European city, a leader in political and economic affairs. After several hundred years in power, Venice began to decline in the 15th century. Nowadays, it is regarded as one of the world's most beautiful cities and one of the most important tourist destinations in the world. Venice has a rich and diverse architectural style, the most famous of which is the Gothic style. Venice is also known for several important artistic movements in history, especially the Renaissance period. The influence of Venice on the development of architecture and arts has been considerable. Today, it is still playing an important role in contemporary arts and popular cultures. In 1987, Venice was listed as a World Heritage Site. In March 1980, Venice became a sister city of China's Suzhou City.", "ans": "威尼斯是意大利北部一座世界闻名的岛城。威尼斯建立于公元5世纪，在公元10世纪时成为一支重要的海上力量。在中世纪和文艺复兴时期，威尼斯曾是重要的商贸中心，是当时欧洲极为富裕的城市，在政治和经济事务中居领导地位。几百年的兴盛之后，威尼斯在15世纪开始衰落。如今，威尼斯被公认为是全世界最美的城市之一，也是全世界最重要的旅游胜地之一。威尼斯的建筑风格丰富多样，其中最出名的是哥特式风格。威尼斯还因历史上的几次重要的艺术运动而闻名，特别是文艺复兴时期。威尼斯对建筑和艺术的发展影响巨大。至今，威尼斯仍对现代艺术和流行文化的发展起着重要作用。1987年，威尼斯被列入《世界遗产名录》。1980年3月，威尼斯与中国苏州结为“友好城市”。", "kp": [["a major maritime power", "重要的海上力量/海上强国"], ["the Middle Ages and the Renaissance", "中世纪与文艺复兴时期"], ["a major center for commerce and trade", "重要的商贸中心"], ["be regarded as ...", "被公认为……"], ["Gothic style", "哥特式风格"], ["become a sister city of ...", "与……结为友好城市"]]}, {"id": "t_u3_t1", "unit": 3, "type": "e2c", "badge": "Unit test · 精选译文", "code": "U3 测验 1", "title": "结伴旅行 vs. 独自旅行", "src": "The decision to travel with friends or go solo depends on personal preferences, circumstances, and travel goals. When planning a trip with someone else, it's crucial to communicate clearly and come to an agreement on your travel plans.\n\nDespite potential drawbacks, traveling with friends offers numerous benefits. The shared experiences create stronger bonds and lasting memories, fostering closer relationships. Traveling with companions can enhance safety, as they offer assistance and support when navigating through unfamiliar places. The joy of exploring together adds the element of fun to the journey, strengthening friendships through shared laughter and challenges.\n\nFinancially, traveling with friends can be more affordable, allowing cost-sharing for accommodations, transportation, and activities. The collaborative effort also leverages (充分利用) individual strengths, whether it's navigation skills or language learning. Additionally, group travel serves as a catalyst for embracing novel experiences, as friends encourage each other to step out of their comfort zones. While individual preferences may vary, friendship and shared adventures often make traveling with friends a highly rewarding and enjoyable choice.", "ans": "选择与朋友结伴同行还是独自旅行，取决于个人偏好、实际情况以及旅行目标。与他人一起规划行程时，清晰沟通并就旅行计划达成一致至关重要。\n\n尽管可能存在一些不足，与朋友结伴旅行仍有诸多益处。共同的经历能够加深情感纽带、留下持久的回忆，从而增进彼此的亲密关系。结伴出行还能提升安全性，因为同伴在穿行陌生地方时可以互相协助与支持。一起探索的乐趣为旅途增添了欢乐，在共享笑声与共克挑战中巩固了友谊。\n\n在经济方面，与朋友结伴出行往往更划算，可以共同分摊住宿、交通和活动费用。团队协作还能充分利用每个人的特长，无论是辨认方向的技能还是语言学习能力。此外，结伴旅行还能促使人们拥抱新鲜体验，因为朋友们会互相鼓励走出舒适区。尽管个人偏好各不相同，但友谊与共同的探险经历往往使结伴旅行成为一个收获颇丰且令人愉悦的选择。", "kp": [["go solo / travel with companions", "独自旅行 / 结伴同行"], ["come to an agreement on ...", "就……达成一致"], ["create stronger bonds and lasting memories", "加深情感纽带、留下持久回忆"], ["cost-sharing", "共同分摊费用"], ["leverage individual strengths", "充分利用个人特长"], ["step out of one's comfort zone", "走出舒适区"]]}, {"id": "t_u3_t2", "unit": 3, "type": "c2e", "badge": "Unit test · 精选译文", "code": "U3 测验 2", "title": "中国旅游业强劲复苏", "src": "在中国2022年12月优化新冠疫情防控措施（COVID-19 response measures）后，中国的旅游业准备迎来复苏。推动中国旅游业复苏的因素有许多，如旅行限制的放宽、中国消费者可支配收入（disposable income）的增加以及国内游的日益盛行等等。政府向旅游企业提供补贴等帮助，推动旅游业稳步发展。国际上，出境旅游正在逐渐复苏，人们对于探索新文化、体验不同生活方式的渴望日益增长。此外，中国旅游业的强劲复苏也为国家经济提供了积极的信号（indicator）。旅游业是经济增长的重要推动力，预计将对国内生产总值（GDP）做出显著贡献。", "ans": "After China optimized its COVID-19 response measures in December 2022, the country's tourism industry is poised for a recovery. Many factors are driving the revival of China's tourism sector, such as the relaxation of travel restrictions, the increase in Chinese consumers' disposable income, and the growing popularity of domestic travel. The government has also provided subsidies and other forms of support to tourism enterprises to promote the steady development of the industry. Internationally, outbound tourism is gradually recovering, with people's desire to explore new cultures and experience different lifestyles growing stronger. In addition, the strong rebound of China's tourism industry serves as a positive indicator for the national economy. As a vital engine of economic growth, tourism is expected to make a significant contribution to China's gross domestic product (GDP).", "kp": [["optimize COVID-19 response measures", "优化新冠疫情防控措施"], ["be poised for a recovery / revival", "准备迎来复苏"], ["relaxation of travel restrictions", "旅行限制的放宽"], ["disposable income", "可支配收入"], ["provide subsidies to tourism enterprises", "向旅游企业提供补贴"], ["outbound / domestic tourism", "出境游 / 国内游"], ["a positive indicator for the national economy", "国家经济的积极信号"], ["make a significant contribution to GDP", "对国内生产总值做出显著贡献"]]}, {"id": "t_u4_c1", "unit": 4, "type": "c2e", "badge": "Section C 必修 · 官方译文", "code": "U4 Task 1", "title": "大学生社会实践", "src": "近年来，社会的发展和就业形势的变化对大学生提出了更高的要求。越来越多的大学生不再局限于学习书本知识，而是利用业余时间积极投身于社会实践活动。通过社会实践活动，他们可以提高分析问题和解决问题的能力，更深入地了解社会，增强社会责任感。同时，参加社会实践活动还可以帮助他们认识到自身的不足，明确未来努力的方向。", "ans": "In recent years, the social development and changes in employment have posed higher requirements for college students. Instead of confining themselves to learning from books, more and more college students are taking an active part in social practice in their spare time. Through social practice, they can improve their analytical and problem-solving abilities, gain a deeper understanding of society, and increase their sense of social responsibility. Meanwhile, taking part in social practice can also help them recognize their own shortcomings and gain a clear idea about where they should be headed in the future.", "kp": [["pose higher requirements for ...", "对……提出更高要求"], ["confine oneself to learning from books", "局限于学习书本知识"], ["take an active part in social practice", "积极投身社会实践活动"], ["analytical and problem-solving abilities", "分析问题和解决问题的能力"], ["increase one's sense of social responsibility", "增强社会责任感"], ["recognize one's own shortcomings", "认识到自身不足"], ["gain a clear idea about where to be headed", "明确未来努力的方向"]]}, {"id": "t_u4_c2", "unit": 4, "type": "e2c", "badge": "Section C 必修 · 官方译文", "code": "U4 Task 2", "title": "英式下午茶传统（Afternoon Tea）", "src": "The English ceremony of afternoon tea dates back to the 1840s. The tradition evolved out of the rituals and routines that surrounded tea drinking in Britain before that time. Tea was first introduced to England in the late 1650s, but for a long time, it was only consumed by the royal family and the aristocracy due to its high cost. The habit of having afternoon tea did not become established until almost 200 years later. In those days, the British ate only two daily meals: a large breakfast late in the morning and a late dinner around 8 o'clock in the evening. Anna, the 7th Duchess of Bedford, can be credited for creating the tradition of afternoon tea to soothe hunger pangs before supper. She invited friends to join her for an additional afternoon meal at four to five o'clock. The menu included tea and snacks such as dainty cakes and sandwiches. Fine porcelain (瓷器) was used to serve this minor feast. Afternoon tea soon became popular, and is now a symbol of the elegant British way of life. As novelist Henry James wrote, \"There are few hours in life more agreeable than the hour dedicated to the ceremony known as afternoon tea.\"", "ans": "英式下午茶的仪式可以追溯到19世纪40年代，该传统是由之前英国的茶饮仪式和习惯发展而来的。茶最初在17世纪50年代晚期被引入英国，但由于价格昂贵，所以很长一段时间里，只有皇家和贵族才能享用。直到将近200多年之后，英国人才养成吃下午茶的习惯。在当时，英国人一日两餐：快接近中午时分的丰盛早餐和晚上八点左右的晚餐。据说第七代贝德福德公爵夫人安娜开创了下午茶的传统，以此来缓解晚餐前的饥饿感。她邀请朋友和她一起在下午四五点钟吃下午茶。下午茶中包括茶和一些点心，比如精致的蛋糕及三明治。这些小巧的美食用精美的瓷器盛装。下午茶很快就流行开来，现在已经成为优雅英国生活方式的一个象征。正如小说家亨利 · 詹姆斯写道的那样：“人生鲜有比全心全意享用下午茶这一仪式更惬意的时刻了。”", "kp": [["date back to the 1840s", "追溯到19世纪40年代"], ["evolve out of rituals and routines", "由仪式和习惯发展而来"], ["the royal family and the aristocracy", "皇家和贵族"], ["be credited for creating ...", "因开创……而享有盛誉"], ["soothe hunger pangs", "缓解饥饿感"], ["fine porcelain / dainty cakes", "精美瓷器 / 精致蛋糕"]]}, {"id": "t_u4_t1", "unit": 4, "type": "e2c", "badge": "Unit test · 精选译文", "code": "U4 测验 1", "title": "乡村振兴与青年返乡创业", "src": "In 2017, China proposed a rural vitalization strategy as a key move to energize the countryside and modernize agriculture. Since then, a series of policies have been adopted to lay out steps for rural vitalization. As the campaign goes deeper, more and more high-skilled people such as college graduates have moved to rural regions in China to start their careers, emerging as a new workforce in the rural revitalization process. With new knowledge and skills learned at college, this young generation has explored new ways to boost the local economy. For instance, some of them have taken on important roles in promoting modern agriculture and become new types of farmers. Some have started new businesses in food processing, creating more job positions and significantly raising the income of local farmers. Also, many contribute to the rural communities with their expertise by working in posts related to education, healthcare, and poverty alleviation. Young people who have chosen to work in rural areas have grown in their positions and found a sense of belonging and accomplishment. Many graduates feel that by working in the countryside, they can fulfill their sense of social responsibility and become stronger themselves.", "ans": "2017年，中国提出乡村振兴战略，将其作为激发乡村活力、推进农业现代化的关键举措。自此以后，国家出台了一系列政策，部署乡村振兴的具体步骤。随着这一进程不断深入，越来越多像大学毕业生这样的高素质人才前往中国农村地区开启职业生涯，成为乡村振兴进程中的一支新生力量。凭借在大学里学到的新知识与新技能，这一代年轻人探索出推动当地经济发展的新路径。例如，他们中有的人在推动现代农业发展方面发挥了重要作用，成为了新型农民；有的人创办了食品加工企业，创造了更多就业岗位，显著提高了当地农民的收入；还有许多人投身教育、医疗卫生和脱贫攻坚等相关岗位，以自身专业知识服务农村社区。选择扎根乡村的年轻人在各自岗位上不断成长，收获了归属感与成就感。许多毕业生感到，在农村工作不仅能够实现自身的社会责任感，也能让自己变得更加坚强。", "kp": [["rural vitalization strategy", "乡村振兴战略"], ["energize the countryside and modernize agriculture", "激发乡村活力、推进农业现代化"], ["emerge as a new workforce", "成为一支新生力量"], ["boost the local economy", "推动当地经济发展"], ["poverty alleviation", "脱贫攻坚/扶贫"], ["a sense of belonging and accomplishment", "归属感与成就感"]]}, {"id": "t_u4_t2", "unit": 4, "type": "c2e", "badge": "Unit test · 精选译文", "code": "U4 测验 2", "title": "青年一代与非物质文化遗产传承", "src": "曾经人们担心非物质文化遗产总是被贴上“古老”的标签，与现代生活不相融。但现在，人们惊喜地看到，越来越多的年轻人加入到学习非遗技艺的行列中，成为新一代的非遗传承人。在他们的手中，刺绣（embroidery）、剪纸等传统艺术经过全新的设计改良，再次吸引了大众的目光。非遗与文创产品的结合，在网络世界里频繁出圈（go viral）。青年非遗传承人将传统技艺与现代生活美学相结合，创造出更多适应现代生活的作品，让非物质文化遗产焕发出了新的生机。", "ans": "People once worried that intangible cultural heritage was always labeled as \"old-fashioned\" and incompatible with modern life. Nowadays, however, people are pleasantly surprised to see that more and more young people are joining the ranks of learning intangible cultural heritage skills and becoming a new generation of inheritors. In their hands, traditional arts such as embroidery and paper-cutting have been redesigned and improved, capturing the public's attention once again. The integration of intangible cultural heritage with cultural and creative products has frequently gone viral online. By combining traditional craftsmanship with modern lifestyle aesthetics, young inheritors have created more works tailored to contemporary life, breathing new vitality into intangible cultural heritage.", "kp": [["intangible cultural heritage (ICH)", "非物质文化遗产（非遗）"], ["be labeled as \"old-fashioned\"", "被贴上“古老/过时”的标签"], ["a new generation of inheritors", "新一代传承人"], ["embroidery and paper-cutting", "刺绣和剪纸"], ["capture the public's attention once again", "再次吸引大众目光"], ["cultural and creative products", "文创产品"], ["go viral online", "在网络世界频繁出圈/走红"], ["breathe new vitality into ...", "让……焕发新的生机"]]}, {"id": "t_u5_c1", "unit": 5, "type": "c2e", "badge": "Section C 必修 · 官方译文", "code": "U5 Task 1", "title": "中华民族伟大复兴“中国梦”", "src": "实现中华民族伟大复兴是近代以来中国人民最伟大的梦想，我们称之为“中国梦”，其基本内涵是实现国家富强、民族振兴、人民幸福。每个中国人都是中国梦的参与者和创造者。我们要把自己的前途与国家的命运紧紧相连。中国梦是民族的梦，也是每个中国人的梦。我们应坚定信心、同心同德，为全面推进中华民族伟大复兴而团结奋斗。", "ans": "Realizing national rejuvenation, which we define as the Chinese Dream, has been the greatest Chinese expectation since modern times. In essence, the Chinese Dream is a commitment to bringing prosperity and happiness to the country, the nation, and the people. Every Chinese is a participant in and a creator of the Chinese Dream. We should link our personal prospects closely to the future of our country. The Chinese Dream is a dream of our nation and our people. We should maintain firm confidence, unite as one, and strive in unity to advance national rejuvenation on all fronts.", "kp": [["realize national rejuvenation", "实现中华民族伟大复兴"], ["in essence", "本质上/其基本内涵是"], ["a commitment to bringing prosperity and happiness", "致力于实现国家富强、人民幸福"], ["a participant in and a creator of ...", "……的参与者和创造者"], ["link personal prospects closely to the future of our country", "把个人前途与国家命运紧紧相连"], ["maintain firm confidence / unite as one", "坚定信心 / 同心同德"], ["advance national rejuvenation on all fronts", "全面推进中华民族伟大复兴"]]}, {"id": "t_u5_c2", "unit": 5, "type": "e2c", "badge": "Section C 必修 · 官方译文", "code": "U5 Task 2", "title": "人类探索宇宙的历程", "src": "Since the early 20th century, we have taken solid steps into the vastness of the cosmos. The successful launch of the first artificial satellite by the Soviet Union marked the beginning of the space age. Subsequently, the successful moon landing conducted by the Apollo Program, the establishment of the International Space Station, and the exploration of outer planets by probes — all these achievements showcase humanity's extraordinary efforts in exploring the universe. Modern space exploration has entered a new era, encompassing commercial space travel, Mars exploration plans, and ambitions to unlock space resources. The achievements in space are not only victories of scientific exploration but also the fruits of courage and collaboration. Through relentless efforts, we are expanding our understanding of the cosmos, paving the way for new possibilities in future exploration.", "ans": "20世纪初以来，我们迈出了坚实的步伐，走进了浩瀚的宇宙。前苏联第一颗人造卫星的成功发射，标志着太空时代的开始。 随后，阿波罗计划成功实施的月球登陆、国际空间站的建立、探测器对外行星的探索，这些成就都展现了人类探索宇宙的非凡努力。现代太空探索已进入新时代，包括商业太空旅行、火星探索计划和释放太空资源的雄心。 太空成就不仅是科学探索的胜利，也是勇气和协作的成果。通过不懈的努力，我们正在扩大对宇宙的认识，为未来探索新的可能性铺平道路。", "kp": [["take solid steps into the vastness of the cosmos", "迈出坚实步伐，走进浩瀚宇宙"], ["mark the beginning of the space age", "标志着太空时代的开始"], ["artificial satellite / outer planets / probes", "人造卫星 / 外行星 / 探测器"], ["commercial space travel", "商业太空旅行"], ["relentless efforts", "不懈的努力"], ["pave the way for new possibilities", "为新的可能性铺平道路"]]}, {"id": "t_u5_t1", "unit": 5, "type": "e2c", "badge": "Unit test · 精选译文", "code": "U5 测验 1", "title": "引力理论：亚里士多德、牛顿与爱因斯坦", "src": "Why do objects fall to the ground? The ancient Greek philosopher Aristotle (亚里士多德) said that objects fell because each of the four elements (earth, air, fire, and water) had their natural place (自然位置), and these elements had a tendency to move back toward their natural place.\n\nThis view of why objects fall reigned (盛行) until the scientific revolution that began in the Renaissance. Standing on the shoulders of giants like Kepler (开普勒) and Galileo (伽利略), Newton realized that the apple falling to the ground and the Moon orbiting the Earth were subject to the same gravitational force (引力). The force was proportional (成比例的) to the mass of the two bodies attracting each other and inversely proportional to the square of the distance between them. The force acted upon everything in the universe and explained the motions of the Moon and the planets very well.\n\nDespite its success, Newton's theory of gravity has limitations. It works well for everyday situations and is simple to use. However, in extreme conditions, such as near massive objects like black holes or in situations involving very high speeds, Einstein's general theory of relativity is more accurate, providing a better description of gravity in situations involving massive objects and high speeds.", "ans": "物体为什么会落向地面？古希腊哲学家亚里士多德认为，物体下落是因为四种基本元素（土、气、火、水）各自拥有其“自然位置”，且这些元素都有回归各自自然位置的倾向。\n\n这种解释物体下落原因的观点一直盛行到文艺复兴时期开启的科学革命。站在开普勒和伽利略等巨人的肩膀上，牛顿意识到苹果落地与月球绕地球运转受同一种引力支配。这种引力与相互吸引的两个物体的质量成正比，与它们之间距离的平方成反比。引力作用于宇宙万物，极好地解释了月球与行星的运动规律。\n\n尽管取得了巨大成功，牛顿的引力理论仍有局限性。它适用于日常生活情境，且使用简便；然而，在极端条件下——例如靠近黑洞等超大质量天体附近，或涉及极高速度的情境中——爱因斯坦的广义相对论更为精确，能够更好地描述涉及超大质量天体与高速运动时的引力现象。", "kp": [["have a tendency to ...", "有……的倾向"], ["stand on the shoulders of giants", "站在巨人的肩膀上"], ["be subject to gravitational force", "受引力支配"], ["be proportional / inversely proportional to ...", "与……成正比 / 成反比"], ["Einstein's general theory of relativity", "爱因斯坦广义相对论"], ["massive objects like black holes", "黑洞等超大质量天体"]]}, {"id": "t_u5_t2", "unit": 5, "type": "c2e", "badge": "Unit test · 精选译文", "code": "U5 测验 2", "title": "中国航天与“长征”运载火箭", "src": "正如中国运载火箭（carrier rocket）的名字“长征”一样，中国的太空探索史也是一场长征。从发射我国第一颗人造卫星东方红一号到嫦娥五号月球探测器，这五十年见证了中国如何为实现“飞天梦和登月梦”而奋斗。“自力更生”是贯穿中国航天事业发展史的关键词。“创新”是中国航天事业另一个不可或缺的价值，因为科技实力是太空探索的基础，而中国在航天科学领域取得的成功又可以鼓舞中国人民的创新信心。", "ans": "Just like \"Long March,\" the name of China's carrier rockets, the history of China's space exploration is itself a long march. From the launch of Dongfanghong-1, China's first artificial satellite, to the Chang'e-5 lunar probe, these fifty years have witnessed how China has strived to realize its dream of flying into space and landing on the Moon. \"Self-reliance\" is the key theme running through the history of China's space industry. \"Innovation\" is another indispensable value of China's aerospace endeavor, because scientific and technological strength forms the foundation of space exploration, while China's achievements in space science in turn inspire the Chinese people's confidence in innovation.", "kp": [["carrier rocket", "运载火箭"], ["Dongfanghong-1 / Chang'e-5 lunar probe", "东方红一号 / 嫦娥五号月球探测器"], ["witness how China has strived to ...", "见证了中国如何为……而奋斗"], ["self-reliance", "自力更生"], ["run through the history of ...", "贯穿……的发展史"], ["an indispensable value", "不可或缺的价值"], ["scientific and technological strength", "科技实力"], ["inspire confidence in innovation", "鼓舞创新信心"]]}], "flashcards": [{"group": "Unit 3 · 丽江古城 & 旅游业", "items": [{"zh": "坐落在……脚下", "en": "be located at the foot of ..."}, {"zh": "风景秀丽的历史文化名城", "en": "a town of scenic beauty, known for its history and culture"}, {"zh": "保存完好的少数民族古城", "en": "well-preserved old towns of ethnic minority groups"}, {"zh": "中外游客日益增多", "en": "receive a growing number of tourists from home and abroad"}, {"zh": "申报世界文化遗产获得成功", "en": "succeed in applying to be recognized as a World Cultural Heritage Site"}, {"zh": "被列入世界文化遗产名录", "en": "be included on the World Cultural Heritage List"}, {"zh": "优化新冠疫情防控措施", "en": "optimize COVID-19 response measures"}, {"zh": "可支配收入 / 国内游 / 出境游", "en": "disposable income / domestic travel / outbound tourism"}, {"zh": "提供补贴 / 积极信号 / 做出显著贡献", "en": "provide subsidies / a positive indicator / make a significant contribution to GDP"}]}, {"group": "Unit 4 · 社会实践 & 非遗传承", "items": [{"zh": "对大学生提出更高的要求", "en": "pose higher requirements for college students"}, {"zh": "不再局限于学习书本知识", "en": "instead of confining themselves to learning from books"}, {"zh": "利用业余时间积极投身社会实践", "en": "take an active part in social practice in their spare time"}, {"zh": "分析问题和解决问题的能力", "en": "analytical and problem-solving abilities"}, {"zh": "增强社会责任感", "en": "increase one's sense of social responsibility"}, {"zh": "认识到自身不足 / 明确未来方向", "en": "recognize one's own shortcomings / gain a clear idea about where to be headed"}, {"zh": "非物质文化遗产 / 新一代传承人", "en": "intangible cultural heritage / a new generation of inheritors"}, {"zh": "刺绣与剪纸 / 文创产品", "en": "embroidery and paper-cutting / cultural and creative products"}, {"zh": "在网络频繁出圈 / 焕发新生机", "en": "go viral online / breathe new vitality into ..."}]}, {"group": "Unit 5 · 中国梦 & 中国航天", "items": [{"zh": "实现中华民族伟大复兴", "en": "realize national rejuvenation"}, {"zh": "其基本内涵是……", "en": "in essence, ... is a commitment to ..."}, {"zh": "国家富强、民族振兴、人民幸福", "en": "bring prosperity and happiness to the country, the nation, and the people"}, {"zh": "参与者和创造者", "en": "a participant in and a creator of ..."}, {"zh": "把个人前途与国家命运紧紧相连", "en": "link personal prospects closely to the future of our country"}, {"zh": "坚定信心、同心同德、团结奋斗", "en": "maintain firm confidence, unite as one, and strive in unity"}, {"zh": "全面推进中华民族伟大复兴", "en": "advance national rejuvenation on all fronts"}, {"zh": "运载火箭 / 月球探测器 / 人造卫星", "en": "carrier rocket / lunar probe / artificial satellite"}, {"zh": "自力更生 / 不可或缺的价值 / 科技实力", "en": "self-reliance / an indispensable value / scientific and technological strength"}]}]};
+
+const STORAGE_KEY = 'eng3_u35_review_v1';
+let saved = { dark: false, mastered: [] };
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) saved = Object.assign(saved, JSON.parse(raw));
+} catch {}
+
+let state = {
+  mode: 'listening', // listening | translation | flashcards
+  unit: 'all',
+  cat: 'all',
+  transDir: 'all', // all | c2e | e2c
+  search: '',
+  quizMode: false,
+  allTrans: false,
+  allSummary: false,
+  allAns: false,
+  allFcOpen: false,
+  mastered: new Set(saved.mastered || []),
+  quizStats: { right: 0, total: 0, answered: new Set() }
+};
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      dark: document.body.classList.contains('dark'),
+      mastered: Array.from(state.mastered)
+    }));
+  } catch {}
+}
+
+if (saved.dark) {
+  document.body.classList.add('dark');
+  document.getElementById('btnTheme').textContent = '☀️ 浅色';
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderToolbar() {
+  const bar = document.getElementById('stickyInner');
+  const tip = document.getElementById('tipBanner');
+
+  if (state.mode === 'listening') {
+    tip.innerHTML = '💡 <strong>点译刷题：</strong>默认隐藏翻译和答案。<strong>点题干</strong>显示题目翻译，<strong>点选项</strong>显示选项翻译；点卡片顶部按钮可看「原文大意 / 本篇翻译 / 参考答案」或标记「已掌握」。';
+    bar.innerHTML = `
+      <div class="scroll-row" id="unitRow">
+        <button class="pill ${state.unit==='all'?'active':''}" data-unit="all">全部单元 (33)</button>
+        <button class="pill ${state.unit==='3'?'active':''}" data-unit="3">Unit 3 旅行</button>
+        <button class="pill ${state.unit==='4'?'active':''}" data-unit="4">Unit 4 职场</button>
+        <button class="pill ${state.unit==='5'?'active':''}" data-unit="5">Unit 5 太空</button>
+        <button class="pill ${state.cat==='news'?'active':''}" data-cat="news">新闻</button>
+        <button class="pill ${state.cat==='conv'?'active':''}" data-cat="conv">对话</button>
+        <button class="pill ${state.cat==='passage'?'active':''}" data-cat="passage">短文</button>
+        <button class="pill ${state.cat==='further'?'active':''}" data-cat="further">进阶</button>
+        <button class="pill ${state.cat==='video'?'active':''}" data-cat="video">视听说</button>
+      </div>
+      <div class="search-row">
+        <input type="text" class="search-input" id="searchInput" value="${esc(state.search)}" placeholder="搜索听力关键词（如 Mars / 敦煌）...">
+        <span class="stat-pill" id="countPill"></span>
+      </div>
+      <div class="scroll-row">
+        <span class="score-pill ${state.quizMode?'show':''}" id="scorePill">自测：${state.quizStats.right}/${state.quizStats.total}</span>
+        <button class="ctrl-btn ${state.quizMode?'quiz-on':''}" id="btnQuizMode">${state.quizMode?'📝 自测判分：开':'📝 自测判分：关'}</button>
+        <button class="ctrl-btn ${state.allTrans?'on':''}" id="btnAllTrans">${state.allTrans?'🙈 隐藏全部翻译':'👁 展开全部翻译'}</button>
+        <button class="ctrl-btn ${state.allSummary?'on':''}" id="btnAllSummary">${state.allSummary?'📌 收起全部大意':'📌 展开全部大意'}</button>
+        <button class="ctrl-btn ${state.allAns?'on':''}" id="btnAllAns">${state.allAns?'✅ 隐藏全部答案':'✅ 显示全部答案'}</button>
+      </div>
+    `;
+  } else if (state.mode === 'translation') {
+    tip.innerHTML = '💡 <strong>读写翻译复习：</strong>先看原题尝试口译/默写，再点下方按钮展开<strong>官方参考译文 + 核心得分短语</strong>（含 Section C 必修 6 篇 + Unit test 6 篇）。';
+    bar.innerHTML = `
+      <div class="scroll-row" id="unitRow">
+        <button class="pill ${state.unit==='all'?'active':''}" data-unit="all">全部 (12篇)</button>
+        <button class="pill ${state.unit==='3'?'active':''}" data-unit="3">Unit 3 旅行</button>
+        <button class="pill ${state.unit==='4'?'active':''}" data-unit="4">Unit 4 职场</button>
+        <button class="pill ${state.unit==='5'?'active':''}" data-unit="5">Unit 5 太空</button>
+        <button class="pill ${state.transDir==='c2e'?'active':''}" data-tdir="c2e">只看汉译英</button>
+        <button class="pill ${state.transDir==='e2c'?'active':''}" data-tdir="e2c">只看英译汉</button>
+      </div>
+      <div class="search-row">
+        <input type="text" class="search-input" id="searchInput" value="${esc(state.search)}" placeholder="搜索翻译主题（如 丽江 / 中国梦 / 非遗）...">
+        <button class="ctrl-btn ${state.allAns?'on':''}" id="btnAllTrAns">${state.allAns?'🙈 隐藏全部译文':'👁 展开全部译文'}</button>
+      </div>
+    `;
+  } else {
+    tip.innerHTML = '💡 <strong>考前 3 分钟速背词块：</strong>默认只显示中文高频表达，<strong>点击任意卡片</strong>翻出英文高分表达，适合考前突击记忆！';
+    bar.innerHTML = `
+      <div class="search-row">
+        <input type="text" class="search-input" id="searchInput" value="${esc(state.search)}" placeholder="搜索中文或英文短语...">
+        <button class="ctrl-btn ${state.allFcOpen?'on':''}" id="btnAllFc">${state.allFcOpen?'🙈 隐藏全部英文':'👁 显示全部英文'}</button>
+      </div>
+    `;
+  }
+
+  bindToolbarEvents();
+}
+
+function bindToolbarEvents() {
+  const unitRow = document.getElementById('unitRow');
+  if (unitRow) {
+    unitRow.addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      if (btn.dataset.unit) {
+        state.unit = btn.dataset.unit;
+      } else if (btn.dataset.cat) {
+        state.cat = (state.cat === btn.dataset.cat) ? 'all' : btn.dataset.cat;
+      } else if (btn.dataset.tdir) {
+        state.transDir = (state.transDir === btn.dataset.tdir) ? 'all' : btn.dataset.tdir;
+      }
+      renderToolbar();
+      renderContent();
+    });
+  }
+  const si = document.getElementById('searchInput');
+  if (si) {
+    si.addEventListener('input', e => {
+      state.search = e.target.value;
+      renderContent();
+    });
+  }
+  const bQuiz = document.getElementById('btnQuizMode');
+  if (bQuiz) bQuiz.onclick = () => {
+    state.quizMode = !state.quizMode;
+    if (state.quizMode) state.quizStats = { right: 0, total: 0, answered: new Set() };
+    renderToolbar();
+    renderContent();
+  };
+  const bAT = document.getElementById('btnAllTrans');
+  if (bAT) bAT.onclick = () => {
+    state.allTrans = !state.allTrans;
+    renderToolbar();
+    document.querySelectorAll('.q-stem-row, .opt-item, .blank-item, .directions').forEach(el => el.classList.toggle('revealed', state.allTrans));
+    document.querySelectorAll('[data-action="card-trans"]').forEach(el => el.classList.toggle('active', state.allTrans));
+  };
+  const bAS = document.getElementById('btnAllSummary');
+  if (bAS) bAS.onclick = () => {
+    state.allSummary = !state.allSummary;
+    renderToolbar();
+    document.querySelectorAll('.summary-drawer').forEach(el => el.classList.toggle('open', state.allSummary));
+    document.querySelectorAll('[data-action="card-summary"]').forEach(el => el.classList.toggle('active', state.allSummary));
+  };
+  const bAA = document.getElementById('btnAllAns');
+  if (bAA) bAA.onclick = () => {
+    state.allAns = !state.allAns;
+    renderToolbar();
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.toggle('ans-open', state.allAns);
+      card.querySelectorAll('.opt-item[data-correct="1"]').forEach(el => el.classList.toggle('is-correct', state.allAns));
+    });
+    document.querySelectorAll('[data-action="card-ans"]').forEach(el => el.classList.toggle('ans-active', state.allAns));
+  };
+  const bTrAns = document.getElementById('btnAllTrAns');
+  if (bTrAns) bTrAns.onclick = () => {
+    state.allAns = !state.allAns;
+    renderToolbar();
+    document.querySelectorAll('.card').forEach(c => {
+      c.classList.toggle('tr-open', state.allAns);
+      const btn = c.querySelector('[data-action="toggle-tr-ans"]');
+      if (btn) btn.textContent = state.allAns ? '🙈 收起参考译文与高频表达' : '👁 点击查看参考译文与高频表达';
+    });
+  };
+  const bFc = document.getElementById('btnAllFc');
+  if (bFc) bFc.onclick = () => {
+    state.allFcOpen = !state.allFcOpen;
+    renderToolbar();
+    document.querySelectorAll('.fc-item').forEach(el => el.classList.toggle('revealed', state.allFcOpen));
+  };
+}
+
+function renderContent() {
+  const root = document.getElementById('appRoot');
+  const q = state.search.trim().toLowerCase();
+
+  if (state.mode === 'listening') {
+    const list = DATA.listening.filter(c => {
+      if (state.unit !== 'all' && String(c.unit) !== state.unit) return false;
+      if (state.cat !== 'all' && c.cat !== state.cat) return false;
+      if (q && !(c.code + ' ' + c.title + ' ' + c.summary_zh + ' ' + JSON.stringify(c.parts)).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const cp = document.getElementById('countPill');
+    if (cp) cp.textContent = `${list.length}/${DATA.listening.length}篇`;
+    if (!list.length) {
+      root.innerHTML = '<div class="empty-state">没有找到匹配的听力篇目</div>';
+      return;
+    }
+
+    root.innerHTML = list.map(c => {
+      const isMastered = state.mastered.has(c.id);
+      const partsHtml = c.parts.map((p, pIdx) => {
+        if (p.type === 'mcq') {
+          const qsHtml = p.questions.map((qItem, qIdx) => {
+            const qKey = `${c.id}_p${pIdx}_q${qIdx}`;
+            const stemRow = qItem.stem_en ? `
+              <div class="q-stem-row ${state.allTrans?'revealed':''}" data-action="toggle-stem">
+                <div class="q-stem-text"><span class="q-num">${qItem.num}.</span>${esc(qItem.stem_en)}${qItem.multi?' <span style="font-size:11.5px;color:var(--primary);">[多选]</span>':''}</div>
+                <span class="tap-hint">译</span>
+              </div>
+              <div class="q-stem-zh">译：${esc(qItem.stem_zh)}</div>
+            ` : `<div class="q-stem-text" style="margin-bottom:4px;"><span class="q-num">${qItem.num}.</span>${qItem.multi?' <span style="font-size:11.5px;color:var(--primary);">[多选]</span>':''}</div>`;
+
+            const optsHtml = qItem.options.map(o => {
+              const isCorr = qItem.correct.includes(o.letter);
+              return `
+                <div class="opt-item ${state.allTrans?'revealed':''} ${(state.allAns && isCorr)?'is-correct':''}" data-action="opt-click" data-qkey="${qKey}" data-correct="${isCorr?'1':'0'}" data-multi="${qItem.multi?'1':'0'}">
+                  <div class="opt-main">
+                    <div class="opt-left">
+                      <span class="opt-let">${o.letter}.</span>
+                      <span class="opt-en">${esc(o.en)}</span>
+                    </div>
+                    <button type="button" class="opt-tr-btn" data-action="opt-trans-only">译</button>
+                  </div>
+                  <div class="opt-zh">${esc(o.zh)}</div>
+                </div>
+              `;
+            }).join('');
+
+            const expHtml = qItem.explain ? `<div class="q-explain has-exp">💡 解析：${esc(qItem.explain)}</div>` : '';
+            return `<div class="q-block" data-qkey="${qKey}">${stemRow}<div class="opts-list">${optsHtml}</div>${expHtml}</div>`;
+          }).join('');
+
+          return `
+            <div class="part-block">
+              <div class="part-label">${esc(p.label)}</div>
+              ${p.directions_en ? `<div class="directions ${state.allTrans?'revealed':''}" data-action="toggle-dir">${esc(p.directions_en)} <span style="font-style:normal;opacity:.7;">[点译]</span><div class="dir-trans">要求译文：${esc(p.directions_zh)}</div></div>` : ''}
+              ${qsHtml}
+            </div>
+          `;
+        } else {
+          const itemsHtml = p.items.map(it => `
+            <div class="blank-item ${state.allTrans?'revealed':''}" data-action="toggle-blank">
+              <div class="blank-top"><div class="blank-en">${esc(it.en)}</div><span class="tap-hint">译</span></div>
+              <div class="blank-zh">译：${esc(it.zh)}</div>
+              <div class="blank-ans">✅ 参考答案：${esc(it.ans)}</div>
+            </div>
+          `).join('');
+          return `
+            <div class="part-block">
+              <div class="part-label">${esc(p.label)}</div>
+              <div class="directions ${state.allTrans?'revealed':''}" data-action="toggle-dir">${esc(p.directions)} <span style="font-style:normal;opacity:.7;">[点译]</span><div class="dir-trans">要求译文：${esc(p.directions_zh)}</div></div>
+              ${itemsHtml}
+            </div>
+          `;
+        }
+      }).join('');
+
+      const ansSummary = c.parts.map(p => {
+        if (p.type === 'mcq') {
+          return `<div><strong>${esc(p.label)}：</strong>${p.questions.map(x => `<strong>${x.num}.</strong> ${x.correct.join(',')}`).join(' &nbsp;|&nbsp; ')}</div>`;
+        }
+        return `<div><strong>${esc(p.label)}：</strong>各小题绿色答案栏已展开</div>`;
+      }).join('');
+
+      return `
+        <section class="card ${state.allAns?'ans-open':''} ${isMastered?'mastered':''}" data-id="${c.id}">
+          <div class="card-head">
+            <div class="head-top">
+              <div class="title-group">
+                <span class="unit-chip u${c.unit}">U${c.unit}</span>
+                <span class="code-chip">${esc(c.code)}</span>
+                <span class="card-title">${esc(c.title)}</span>
+              </div>
+              ${c.dur ? `<span class="dur-chip">⏱ ${esc(c.dur)}</span>` : ''}
+            </div>
+            <div class="card-tools">
+              <button type="button" class="mini-btn ${state.allSummary?'active':''}" data-action="card-summary">📌 原文大意</button>
+              <button type="button" class="mini-btn ${state.allTrans?'active':''}" data-action="card-trans">👁 本篇翻译</button>
+              <button type="button" class="mini-btn ${state.allAns?'ans-active':''}" data-action="card-ans">✅ 参考答案</button>
+              <button type="button" class="mini-btn ${isMastered?'done-active':''}" data-action="card-mastered">${isMastered?'✓ 已掌握':'○ 标记掌握'}</button>
+            </div>
+          </div>
+          <div class="summary-drawer ${state.allSummary?'open':''}">
+            <div class="lbl">📌 原文大致意思（中文翻译）</div>
+            <p>${esc(c.summary_zh)}</p>
+          </div>
+          <div class="card-body">${partsHtml}</div>
+          <div class="ans-footer">${ansSummary}</div>
+        </section>
+      `;
+    }).join('');
+
+  } else if (state.mode === 'translation') {
+    const list = DATA.translation.filter(c => {
+      if (state.unit !== 'all' && String(c.unit) !== state.unit) return false;
+      if (state.transDir !== 'all' && c.type !== state.transDir) return false;
+      if (q && !(c.title + ' ' + c.src + ' ' + c.ans).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (!list.length) {
+      root.innerHTML = '<div class="empty-state">没有找到匹配的翻译篇目</div>';
+      return;
+    }
+    root.innerHTML = list.map(c => {
+      const isMastered = state.mastered.has(c.id);
+      const kpItems = c.kp.map(pair => `<li><strong>${esc(pair[0])}</strong>：${esc(pair[1])}</li>`).join('');
+      return `
+        <section class="card ${state.allAns?'tr-open':''} ${isMastered?'mastered':''}" data-id="${c.id}">
+          <div class="card-head">
+            <div class="head-top">
+              <div class="title-group">
+                <span class="unit-chip u${c.unit}">U${c.unit}</span>
+                <span class="code-chip ${c.type==='c2e'?'dir-c2e':'dir-e2c'}">${c.type==='c2e'?'汉译英':'英译汉'}</span>
+                <span class="card-title">${esc(c.title)}</span>
+              </div>
+              <span class="dur-chip">${esc(c.badge)}</span>
+            </div>
+            <div class="card-tools">
+              <button type="button" class="mini-btn ${isMastered?'done-active':''}" data-action="card-mastered">${isMastered?'✓ 已背熟':'○ 标记背熟'}</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="trans-src">${esc(c.src)}</div>
+            <button type="button" class="trans-reveal-btn" data-action="toggle-tr-ans">${state.allAns?'🙈 收起参考译文与高频表达':'👁 点击查看参考译文与高频表达'}</button>
+            <div class="trans-ans-box"><strong style="display:block;margin-bottom:4px;">✅ 参考译文（${esc(c.badge)}）</strong>${esc(c.ans)}</div>
+            <div class="trans-kp-box"><strong>🔑 核心得分短语：</strong><ul>${kpItems}</ul></div>
+          </div>
+        </section>
+      `;
+    }).join('');
+
+  } else {
+    let htmlOut = '';
+    let matchedAny = false;
+    DATA.flashcards.forEach(grp => {
+      const items = grp.items.filter(it => !q || (it.zh + ' ' + it.en).toLowerCase().includes(q));
+      if (!items.length) return;
+      matchedAny = true;
+      htmlOut += `<div class="fc-group-title">${esc(grp.group)}</div>`;
+      htmlOut += items.map(it => `
+        <div class="fc-item ${state.allFcOpen?'revealed':''}" data-action="toggle-fc">
+          <div class="fc-top">
+            <span class="fc-zh">${esc(it.zh)}</span>
+            <span class="tap-hint">英</span>
+          </div>
+          <div class="fc-en">${esc(it.en)}</div>
+        </div>
+      `).join('');
+    });
+    root.innerHTML = matchedAny ? htmlOut : '<div class="empty-state">没有找到匹配的表达</div>';
+  }
+}
+
+// Delegation for appRoot
+document.getElementById('appRoot').addEventListener('click', e => {
+  const trBtn = e.target.closest('[data-action="opt-trans-only"]');
+  if (trBtn) {
+    e.stopPropagation();
+    trBtn.closest('.opt-item').classList.toggle('revealed');
+    return;
+  }
+  const target = e.target.closest('[data-action]');
+  if (!target) return;
+  const act = target.dataset.action;
+
+  if (act === 'toggle-stem' || act === 'toggle-dir' || act === 'toggle-blank' || act === 'toggle-fc') {
+    target.classList.toggle('revealed');
+  } else if (act === 'opt-click') {
+    if (!state.quizMode) {
+      target.classList.toggle('revealed');
+    } else {
+      const isCorr = target.dataset.correct === '1';
+      const qKey = target.dataset.qkey;
+      const isMulti = target.dataset.multi === '1';
+      target.classList.add(isCorr ? 'is-correct' : 'is-wrong');
+      if (!isMulti) {
+        target.closest('.q-block').querySelectorAll('.opt-item[data-correct="1"]').forEach(el => el.classList.add('is-correct'));
+      }
+      if (!state.quizStats.answered.has(qKey)) {
+        state.quizStats.answered.add(qKey);
+        state.quizStats.total += 1;
+        if (isCorr) state.quizStats.right += 1;
+        const sp = document.getElementById('scorePill');
+        if (sp) {
+          const pct = Math.round(state.quizStats.right / state.quizStats.total * 100);
+          sp.textContent = `自测：${state.quizStats.right}/${state.quizStats.total} (${pct}%)`;
+        }
+      }
+    }
+  } else if (act === 'card-summary') {
+    const card = target.closest('.card');
+    const open = card.querySelector('.summary-drawer').classList.toggle('open');
+    target.classList.toggle('active', open);
+  } else if (act === 'card-trans') {
+    const card = target.closest('.card');
+    const willOpen = !target.classList.contains('active');
+    target.classList.toggle('active', willOpen);
+    card.querySelectorAll('.q-stem-row, .opt-item, .blank-item, .directions').forEach(el => el.classList.toggle('revealed', willOpen));
+  } else if (act === 'card-ans') {
+    const card = target.closest('.card');
+    const open = card.classList.toggle('ans-open');
+    target.classList.toggle('ans-active', open);
+    card.querySelectorAll('.opt-item[data-correct="1"]').forEach(el => el.classList.toggle('is-correct', open));
+  } else if (act === 'card-mastered') {
+    const card = target.closest('.card');
+    const id = card.dataset.id;
+    const isTr = state.mode === 'translation';
+    if (state.mastered.has(id)) {
+      state.mastered.delete(id);
+      card.classList.remove('mastered');
+      target.classList.remove('done-active');
+      target.textContent = isTr ? '○ 标记背熟' : '○ 标记掌握';
+    } else {
+      state.mastered.add(id);
+      card.classList.add('mastered');
+      target.classList.add('done-active');
+      target.textContent = isTr ? '✓ 已背熟' : '✓ 已掌握';
+    }
+    persist();
+  } else if (act === 'toggle-tr-ans') {
+    const card = target.closest('.card');
+    const open = card.classList.toggle('tr-open');
+    target.textContent = open ? '🙈 收起参考译文与高频表达' : '👁 点击查看参考译文与高频表达';
+  }
+});
+
+// Top Mode Switcher
+document.getElementById('modeTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.mode-tab');
+  if (!btn || btn.dataset.mode === state.mode) return;
+  document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.mode = btn.dataset.mode;
+  state.search = '';
+  renderToolbar();
+  renderContent();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Theme & Modal & Back-to-top
+document.getElementById('btnTheme').onclick = e => {
+  const dark = document.body.classList.toggle('dark');
+  e.target.textContent = dark ? '☀️ 浅色' : '🌙 夜间';
+  persist();
+};
+const modal = document.getElementById('dedupModal');
+document.getElementById('btnDedup').onclick = () => modal.classList.add('open');
+document.getElementById('btnCloseModal').onclick = () => modal.classList.remove('open');
+modal.onclick = e => { if (e.target === modal) modal.classList.remove('open'); };
+
+const fab = document.getElementById('fabTop');
+window.addEventListener('scroll', () => {
+  fab.classList.toggle('show', window.scrollY > 360);
+}, { passive: true });
+fab.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+renderToolbar();
+renderContent();
+</script>
+</body>
+</html>
